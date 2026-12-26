@@ -13,6 +13,8 @@ export const en: RadixMessages = {
       tooFew: () => 'Type at least 2 numbers.',
       tooMany: () => 'Type at most 12 numbers.',
     },
+    challenge: 'Challenge',
+    answers: 'Choose from 0 to 9',
     code: {
       heading: 'The code, line by line',
       peek: 'Running line',
@@ -36,6 +38,12 @@ export const en: RadixMessages = {
   places: ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands'],
   variables: { max: 'max', exp: 'exp', digit: 'digit' },
   modes: { label: 'How to group the numbers', buckets: 'Buckets', counting: 'Counting' },
+  challenge: {
+    bucket: (n) => `Which bucket does ${n} go to?`,
+    counter: (n) => `Which counter does ${n} raise?`,
+    right: (digit) => `Yes, it is ${digit}.`,
+    wrong: (n, place, digit) => `No: the ${place} digit of ${n} is ${digit}, so it is ${digit}.`,
+  },
   say: {
     count: (n, place, digit) => `${n}: its ${place} digit is ${digit}, so counter ${digit} goes up by one.`,
     sum: (digit, total) =>

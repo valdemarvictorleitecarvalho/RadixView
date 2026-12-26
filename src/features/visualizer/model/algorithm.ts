@@ -10,6 +10,15 @@ export type StageProps = Readonly<{
   step: Step;
 }>;
 
+/** A question before a step: where will the value go? */
+export type Challenge = {
+  /** Whether a step of this kind can be asked about. */
+  asks: (step: Step) => boolean;
+  question: (step: Step, values: readonly number[]) => string;
+  /** Says whether the guess was right, and why. */
+  feedback: (step: Step, values: readonly number[], guess: number) => string;
+};
+
 /**
  * Everything that makes one algorithm. The visualizer and the player know only this, so another algorithm is a new
  * object of this type on its own page.
@@ -21,6 +30,7 @@ export type Algorithm = {
   /** One name per pass, for the timeline. */
   passNames: (passes: number) => readonly string[];
   Stage: ComponentType<StageProps>;
+  challenge: Challenge;
   /** The code of the algorithm. Each step names the lines it runs. */
   listings: Listings;
   /** The variables of that code at a step. */
@@ -36,4 +46,6 @@ export type VisualizerText = {
   examples: string;
   errors: Record<ParseError['kind'], (token: string) => string>;
   code: DebuggerText;
+  challenge: string;
+  answers: string;
 };

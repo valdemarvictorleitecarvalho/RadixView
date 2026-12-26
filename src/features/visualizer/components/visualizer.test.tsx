@@ -21,6 +21,7 @@ const reading: Algorithm = {
   Stage: ({ step }) => <p>stage at {step.hot}</p>,
   listings: { java: [['a'], ['b'], ['c']], javascript: [['a'], ['b'], ['c']], python: [['a'], ['b'], ['c']] },
   variables: () => [],
+  challenge: { asks: () => false, question: () => '', feedback: () => '' },
 };
 
 const text = {
@@ -35,6 +36,8 @@ const text = {
     tooFew: () => 'few',
     tooMany: () => 'many',
   },
+  challenge: 'Challenge',
+  answers: 'Answers',
   code: {
     heading: 'Code',
     peek: 'Running',

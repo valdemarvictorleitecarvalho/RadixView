@@ -52,6 +52,8 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 export function Visualizer({ algorithm, text, playerText, examples, controls, lesson }: Props) {
   const [fine, setFine] = useState(false);
   const [language, setLanguage] = useState<CodeLanguage>('java');
+  const [challenging, setChallenging] = useState(false);
+  const [feedback, setFeedback] = useState<{ at: number; text: string }>();
   const [values, setValues] = useState<readonly number[]>(examples[0].values);
   const [draft, setDraft] = useState(examples[0].values.join(', '));
   const [error, setError] = useState<ParseError>();
@@ -63,6 +65,18 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
     send({ type: 'load', length: trace.steps.length, starts, play: playNext.current });
     playNext.current = false;
   }, [trace, starts, send]);
+
+  // The steps that a challenge holds back: the first one of each move that can be guessed.
+  const stops = useMemo(() => {
+    if (!challenging) return [];
+    const { asks } = algorithm.challenge;
+    return trace.steps.flatMap((step, index) => {
+      const before = trace.steps[index - 1];
+      return asks(step) && !(before && asks(before) && before.hot === step.hot) ? [index] : [];
+    });
+  }, [algorithm, trace, challenging]);
+
+  useEffect(() => send({ type: 'stops', stops }), [stops, send]);
 
   useEffect(() => {
     const saved = CODE_LANGUAGES.find((option) => option === readPreference(CODE_KEY));
@@ -79,9 +93,26 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
   const step = trace.steps[at] as (typeof trace.steps)[number];
   const { Stage } = algorithm;
 
+  const asked = stops.includes(at + 1) ? trace.steps[at + 1] : undefined;
+
+  const answer = (guess: number) => {
+    if (!asked) return;
+    setFeedback({ at: at + 1, text: algorithm.challenge.feedback(asked, values, guess) });
+    send({ type: 'answer' });
+  };
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (/^\d$/.test(event.key) && !(event.target as Element).closest('input')) answer(Number(event.key));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
   const load = (next: readonly number[]) => {
     setDraft(next.join(', '));
     setError(undefined);
+    setFeedback(undefined);
     playNext.current = !reducedMotion();
     setValues([...next]);
   };
@@ -130,6 +161,17 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
             </button>
           ))}
         </fieldset>
+        <button
+          type="button"
+          className="soft challenge-toggle"
+          aria-pressed={challenging}
+          onClick={() => {
+            setChallenging(!challenging);
+            setFeedback(undefined);
+          }}
+        >
+          {text.challenge}
+        </button>
         {controls}
       </div>
       {error && (
@@ -143,6 +185,23 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
         </p>
         <Peek lines={algorithm.listings[language]} running={step.lines} label={text.code.peek} />
       </div>
+      {(challenging || feedback?.at === at) && (
+        <div className="challenge">
+          <p role="status">{feedback?.at === at ? feedback.text : ''}</p>
+          {asked && (
+            <fieldset>
+              <legend>{algorithm.challenge.question(asked, values)}</legend>
+              <span className="sr">{text.answers}</span>
+              {Array.from({ length: 10 }, (_, digit) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: an answer is its digit
+                <button key={digit} type="button" onClick={() => answer(digit)}>
+                  {digit}
+                </button>
+              ))}
+            </fieldset>
+          )}
+        </div>
+      )}
       <div className="stage-area">
         <Stage key={values.join()} values={values} trace={trace} step={step} />
       </div>

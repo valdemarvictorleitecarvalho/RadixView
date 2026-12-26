@@ -13,6 +13,8 @@ export const es: RadixMessages = {
       tooFew: () => 'Escribe al menos 2 números.',
       tooMany: () => 'Escribe como máximo 12 números.',
     },
+    challenge: 'Desafío',
+    answers: 'Elige del 0 al 9',
     code: {
       heading: 'El código, línea a línea',
       peek: 'Línea en ejecución',
@@ -36,6 +38,12 @@ export const es: RadixMessages = {
   places: ['unidades', 'decenas', 'centenas', 'millares', 'decenas de millar', 'centenas de millar'],
   variables: { max: 'mayor', exp: 'exp', digit: 'cifra' },
   modes: { label: 'Cómo separar los números', buckets: 'Cubetas', counting: 'Conteo' },
+  challenge: {
+    bucket: (n) => `¿A qué cubeta va ${n}?`,
+    counter: (n) => `¿Qué contador aumenta ${n}?`,
+    right: (digit) => `Eso es, el ${digit}.`,
+    wrong: (n, place, digit) => `No: la cifra de las ${place} de ${n} es ${digit}, así que es el ${digit}.`,
+  },
   say: {
     count: (n, place, digit) =>
       `${n}: su cifra de las ${place} es ${digit}, así que el contador ${digit} suma uno.`,

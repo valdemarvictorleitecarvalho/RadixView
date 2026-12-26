@@ -42,7 +42,7 @@ Todas as fatias são `delegado`, a pedido do autor. Cada uma termina com `pnpm c
       Cobre: R6 / CA6        Teste: `pnpm test counting && pnpm test listings`
       Arquivos prováveis: src/algorithms/radix-sort
       Trilha: delegado
-- [ ] F10: modo desafio
+- [x] F10: modo desafio
       Cobre: R7 / CA7        Teste: `pnpm test:e2e challenge`
       Arquivos prováveis: src/features/player, src/features/challenge
       Trilha: delegado

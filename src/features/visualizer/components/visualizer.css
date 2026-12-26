@@ -92,6 +92,48 @@
   text-wrap: balance;
 }
 
+.challenge-toggle[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.challenge {
+  margin-top: 24px;
+}
+
+.challenge p {
+  font-weight: 600;
+  min-height: 1.5em;
+}
+
+.challenge fieldset {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 640px;
+  min-width: 0;
+  margin-top: 8px;
+  border: 0;
+}
+
+.challenge legend {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.challenge button {
+  height: 48px;
+  border-radius: 999px;
+  background: var(--soft);
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.challenge button:hover {
+  background: var(--sand);
+  color: var(--on-sand);
+}
+
 .stage-area {
   margin-top: 24px;
 }
@@ -169,6 +211,14 @@
   .visualizer .dock {
     order: 1;
     margin-top: 24px;
+  }
+
+  .challenge {
+    order: 1;
+  }
+
+  .challenge fieldset {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .stage-area {

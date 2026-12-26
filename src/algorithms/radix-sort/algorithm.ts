@@ -1,4 +1,4 @@
-import type { Algorithm, Step } from '@/features/visualizer';
+import type { Algorithm, Challenge, Step } from '@/features/visualizer';
 import { BucketStage } from './components/bucket-stage';
 import { CountingStage } from './components/counting-stage';
 import { bucketListings } from './listings/buckets';
@@ -17,12 +17,26 @@ const variablesOf = (text: RadixMessages, step: Step, values: readonly number[])
   { name: text.variables.digit, value: step.digit ?? '–' },
 ];
 
+/** Asks where a value goes before the step of the given kind shows it. */
+const challengeOf = (text: RadixMessages, kind: 'push' | 'count'): Challenge => ({
+  asks: (step) => step.kind === kind,
+  question: (step, values) =>
+    text.challenge[kind === 'push' ? 'bucket' : 'counter'](values[step.hot ?? 0] as number),
+  feedback: (step, values, guess) => {
+    const digit = step.digit ?? 0;
+    return guess === digit
+      ? text.challenge.right(digit)
+      : text.challenge.wrong(values[step.hot ?? 0] as number, text.places[step.pass] as string, digit);
+  },
+});
+
 /** Radix sort with buckets, told in one language. */
 export const radixBuckets = (text: RadixMessages): Algorithm => ({
   trace: traceBuckets,
   narrate: (step, values) => narrate(text, step, values, passCount(values)),
   passNames: (passes) => text.places.slice(0, passes),
   Stage: BucketStage,
+  challenge: challengeOf(text, 'push'),
   listings: bucketListings,
   variables: (step, values) => variablesOf(text, step, values),
 });
@@ -32,6 +46,7 @@ export const radixCounting = (text: RadixMessages): Algorithm => ({
   ...radixBuckets(text),
   trace: traceCounting,
   Stage: CountingStage,
+  challenge: challengeOf(text, 'count'),
   listings: countingListings,
   variables: (step, values) => [
     ...variablesOf(text, step, values),

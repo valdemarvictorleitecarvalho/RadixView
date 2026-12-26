@@ -11,6 +11,12 @@ export type RadixMessages = {
   places: readonly [string, string, string, string, string, string];
   variables: { max: string; exp: string; digit: string };
   modes: { label: string; buckets: string; counting: string };
+  challenge: {
+    bucket: (n: number) => string;
+    counter: (n: number) => string;
+    right: (digit: number) => string;
+    wrong: (n: number, place: string, digit: number) => string;
+  };
   say: {
     pass: (pass: number, place: string) => string;
     push: (n: number, place: string, digit: number) => string;

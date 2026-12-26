@@ -13,6 +13,8 @@ export const ptBr: RadixMessages = {
       tooFew: () => 'Digite pelo menos 2 números.',
       tooMany: () => 'Digite no máximo 12 números.',
     },
+    challenge: 'Desafio',
+    answers: 'Escolha de 0 a 9',
     code: {
       heading: 'O código, linha a linha',
       peek: 'Linha em execução',
@@ -36,6 +38,12 @@ export const ptBr: RadixMessages = {
   places: ['unidades', 'dezenas', 'centenas', 'milhares', 'dezenas de milhar', 'centenas de milhar'],
   variables: { max: 'maior', exp: 'exp', digit: 'dígito' },
   modes: { label: 'Como separar os números', buckets: 'Baldes', counting: 'Contagem' },
+  challenge: {
+    bucket: (n) => `Para qual balde vai ${n}?`,
+    counter: (n) => `Qual contador ${n} aumenta?`,
+    right: (digit) => `Isso, é o ${digit}.`,
+    wrong: (n, place, digit) => `Não: o dígito das ${place} de ${n} é ${digit}, então é o ${digit}.`,
+  },
   say: {
     count: (n, place, digit) =>
       `${n}: o dígito das ${place} é ${digit}, então o contador ${digit} ganha mais um.`,
