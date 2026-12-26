@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #05110d;
+  --mute: #55655e;
+  --soft: #eef3f0;
+  --empty: #e7eeea;
+  --numeral: #d2ded8;
+  --numeral-edge: #7b9287;
+  --sand: linear-gradient(100deg, #9dffab, #00b49c);
+  --deep: linear-gradient(100deg, #0d8354, #00695f);
+  --accent: #00b49c;
+  --on-sand: #05110d;
+  --error: #b3271b;
+  --ui: "Google Sans Flex Variable", system-ui, sans-serif;
+  --mono: "Google Sans Code Variable", ui-monospace, monospace;
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  --in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --ink: #f3fbf7;
+  --mute: #97a8a0;
+  --soft: #121a17;
+  --empty: #17211d;
+  --numeral: #25332d;
+  --numeral-edge: #5f766b;
+  --deep: linear-gradient(100deg, #9dffab, #00b49c);
+  --error: #ff8a7a;
+}
+
+/* The same dark colours for a page whose script never ran. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #000000;
+    --ink: #f3fbf7;
+    --mute: #97a8a0;
+    --soft: #121a17;
+    --empty: #17211d;
+    --numeral: #25332d;
+    --numeral-edge: #5f766b;
+    --deep: linear-gradient(100deg, #9dffab, #00b49c);
+    --error: #ff8a7a;
+  }
+}

@@ -10,11 +10,11 @@ Todas as fatias são `delegado`, a pedido do autor. Cada uma termina com `pnpm c
       Cobre: R14 / CA11      Teste: `pnpm check && pnpm test:e2e`
       Arquivos prováveis: package.json, src/app, .husky/, .github/workflows/ci.yml, sonar-project.properties
       Trilha: delegado
-- [ ] F2: identidade aprovada: tokens, cabeçalho, rodapé, tema claro e escuro
+- [x] F2: identidade aprovada: tokens, cabeçalho, rodapé, tema claro e escuro
       Cobre: R10, R13 / CA8  Teste: `pnpm test:e2e theme`
       Arquivos prováveis: src/shared/design, src/features/theme
       Trilha: delegado
-- [ ] F3: três idiomas, um endereço cada, páginas pré-renderizadas
+- [x] F3: três idiomas, um endereço cada, páginas pré-renderizadas
       Cobre: R9 / CA8        Teste: `pnpm test i18n && pnpm test:e2e language`
       Arquivos prováveis: src/features/i18n, src/config/locales.ts
       Trilha: delegado

@@ -1,0 +1,83 @@
+@import "../shared/design/base.css";
+
+.bar,
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bar {
+  padding-block: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.flag {
+  width: 22px;
+  border-radius: 3px;
+}
+
+.lang {
+  anchor-name: --lang;
+}
+
+.menu {
+  inset: 68px max(clamp(16px, 3vw, 40px), calc((100vw - 1280px) / 2 + 40px)) auto auto;
+  width: 180px;
+  padding: 6px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow:
+    0 16px 48px rgb(0 30 20 / 22%),
+    0 0 0 1px var(--empty);
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 14px;
+}
+
+.menu a:hover,
+.menu a[aria-current] {
+  background: var(--soft);
+}
+
+.foot {
+  padding-block: 24px 40px;
+  border-top: 1px solid var(--empty);
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.foot .soft {
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .lang span {
+    display: none;
+  }
+}
