@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 import type { Locale } from '@/config/locales';
 import { type Example, Visualizer } from '@/features/visualizer';
 import { radixBuckets } from './algorithm';
-import { radixMessages } from './text';
+import { Lesson } from './components/lesson';
+import { lessonFor, radixMessages } from './text';
 
 /** The page of the radix sort: the visualizer and, below it, the lesson. */
 export function RadixPage({ locale }: Readonly<{ locale: Locale }>) {
@@ -17,7 +18,13 @@ export function RadixPage({ locale }: Readonly<{ locale: Locale }>) {
 
   return (
     <main>
-      <Visualizer algorithm={algorithm} text={text.controls} playerText={text.player} examples={examples} />
+      <Visualizer
+        algorithm={algorithm}
+        text={text.controls}
+        playerText={text.player}
+        examples={examples}
+        lesson={<Lesson text={lessonFor(locale)} places={text.places} />}
+      />
     </main>
   );
 }

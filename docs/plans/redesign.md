@@ -34,7 +34,7 @@ Todas as fatias são `delegado`, a pedido do autor. Cada uma termina com `pnpm c
       Cobre: R5 / CA4, CA5   Teste: `pnpm test listings`
       Arquivos prováveis: src/features/debugger, src/algorithms/radix-sort/listings
       Trilha: delegado
-- [ ] F8: lição abaixo do visualizador, nos três idiomas
+- [x] F8: lição abaixo do visualizador, nos três idiomas
       Cobre: R8              Teste: `pnpm test:e2e lesson`
       Arquivos prováveis: src/algorithms/radix-sort/lesson
       Trilha: delegado
