@@ -1,0 +1,37 @@
+import type { RadixMessages } from './messages';
+
+export const ptBr: RadixMessages = {
+  controls: {
+    title: 'Radix Sort, passo a passo',
+    numbers: 'Números, separados por vírgula',
+    shuffle: 'Sortear números',
+    sort: 'Ordenar',
+    examples: 'Exemplos prontos',
+    errors: {
+      invalid: (token) => `"${token}" não é um número inteiro sem sinal.`,
+      tooLarge: (token) => `${token} passa de 999999, o maior que cabe aqui.`,
+      tooFew: () => 'Digite pelo menos 2 números.',
+      tooMany: () => 'Digite no máximo 12 números.',
+    },
+  },
+  player: {
+    previous: 'Passo anterior',
+    play: 'Tocar',
+    pause: 'Pausar',
+    next: 'Próximo passo',
+    timeline: 'Linha do tempo',
+    speed: 'Velocidade',
+  },
+  examples: { classic: 'Clássico', repeated: 'Repetidos', zeros: 'Com zeros', large: 'Seis dígitos' },
+  places: ['unidades', 'dezenas', 'centenas', 'milhares', 'dezenas de milhar', 'centenas de milhar'],
+  say: {
+    pass: (pass, place) => `Passada ${pass}: olhar só a casa das ${place}.`,
+    push: (n, place, digit) => `${n}: o dígito das ${place} é ${digit}, então vai para o balde ${digit}.`,
+    pushShort: (n, place) => `${n} não chega às ${place}, então conta como 0 e vai para o balde 0.`,
+    collect: (digit, n, index) => `Recolher do balde ${digit}: ${n} volta para a posição ${index}.`,
+    done: (passes, sorted) =>
+      passes === 0
+        ? `Pronto. Era tudo zero, não houve o que ordenar: ${sorted}.`
+        : `Pronto. Ordenado em ${passes} ${passes > 1 ? 'passadas' : 'passada'}: ${sorted}.`,
+  },
+};

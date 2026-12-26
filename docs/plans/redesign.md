@@ -18,15 +18,15 @@ Todas as fatias são `delegado`, a pedido do autor. Cada uma termina com `pnpm c
       Cobre: R9 / CA8        Teste: `pnpm test i18n && pnpm test:e2e language`
       Arquivos prováveis: src/features/i18n, src/config/locales.ts
       Trilha: delegado
-- [ ] F4: digitar números e percorrer os passos do algoritmo (sem voos)
+- [x] F4: digitar números e percorrer os passos do algoritmo (sem voos)
       Cobre: R1, R12 / CA1, CA10   Teste: `pnpm test radix-sort player`
       Arquivos prováveis: src/features/player, src/algorithms/radix-sort/model
       Trilha: delegado
-- [ ] F5: voo dos números, dígito destacado e narração
+- [x] F5: voo dos números, dígito destacado e narração
       Cobre: R2, R3 / CA2    Teste: `pnpm test:e2e stage`
       Arquivos prováveis: src/algorithms/radix-sort/components
       Trilha: delegado
-- [ ] F6: player completo: tocar, velocidade, linha do tempo, passada, teclado
+- [x] F6: player completo: tocar, velocidade, linha do tempo, passada, teclado
       Cobre: R4 / CA3        Teste: `pnpm test player && pnpm test:e2e player`
       Arquivos prováveis: src/features/player
       Trilha: delegado

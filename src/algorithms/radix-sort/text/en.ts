@@ -1,0 +1,37 @@
+import type { RadixMessages } from './messages';
+
+export const en: RadixMessages = {
+  controls: {
+    title: 'Radix sort, step by step',
+    numbers: 'Numbers, separated by commas',
+    shuffle: 'Random numbers',
+    sort: 'Sort',
+    examples: 'Ready examples',
+    errors: {
+      invalid: (token) => `"${token}" is not a whole number without a sign.`,
+      tooLarge: (token) => `${token} is over 999999, the largest that fits here.`,
+      tooFew: () => 'Type at least 2 numbers.',
+      tooMany: () => 'Type at most 12 numbers.',
+    },
+  },
+  player: {
+    previous: 'Previous step',
+    play: 'Play',
+    pause: 'Pause',
+    next: 'Next step',
+    timeline: 'Timeline',
+    speed: 'Speed',
+  },
+  examples: { classic: 'Classic', repeated: 'Repeated', zeros: 'With zeros', large: 'Six digits' },
+  places: ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands'],
+  say: {
+    pass: (pass, place) => `Pass ${pass}: look only at the ${place} digit.`,
+    push: (n, place, digit) => `${n}: its ${place} digit is ${digit}, so it goes to bucket ${digit}.`,
+    pushShort: (n, place) => `${n} has no ${place} digit, so it counts as 0 and goes to bucket 0.`,
+    collect: (digit, n, index) => `Collect from bucket ${digit}: ${n} goes back to position ${index}.`,
+    done: (passes, sorted) =>
+      passes === 0
+        ? `Done. All zeros, there was nothing to sort: ${sorted}.`
+        : `Done. Sorted in ${passes} ${passes > 1 ? 'passes' : 'pass'}: ${sorted}.`,
+  },
+};

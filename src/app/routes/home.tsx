@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router';
+import { RadixPage } from '@/algorithms/radix-sort';
 import { messagesFor } from '@/config/text';
 import { localeFromPath } from '@/features/i18n';
 
@@ -10,10 +11,6 @@ export function meta({ location }: { location: { pathname: string } }) {
 
 /** The home page: the radix sort. */
 export default function Home() {
-  const text = messagesFor(localeFromPath(useLocation().pathname));
-  return (
-    <main>
-      <h1>{text.meta.title}</h1>
-    </main>
-  );
+  const locale = localeFromPath(useLocation().pathname);
+  return <RadixPage key={locale} locale={locale} />;
 }

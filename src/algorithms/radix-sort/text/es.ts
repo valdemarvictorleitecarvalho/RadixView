@@ -1,0 +1,37 @@
+import type { RadixMessages } from './messages';
+
+export const es: RadixMessages = {
+  controls: {
+    title: 'Radix Sort, paso a paso',
+    numbers: 'Números, separados por coma',
+    shuffle: 'Sortear números',
+    sort: 'Ordenar',
+    examples: 'Ejemplos listos',
+    errors: {
+      invalid: (token) => `"${token}" no es un número entero sin signo.`,
+      tooLarge: (token) => `${token} pasa de 999999, el mayor que cabe aquí.`,
+      tooFew: () => 'Escribe al menos 2 números.',
+      tooMany: () => 'Escribe como máximo 12 números.',
+    },
+  },
+  player: {
+    previous: 'Paso anterior',
+    play: 'Reproducir',
+    pause: 'Pausar',
+    next: 'Paso siguiente',
+    timeline: 'Línea de tiempo',
+    speed: 'Velocidad',
+  },
+  examples: { classic: 'Clásico', repeated: 'Repetidos', zeros: 'Con ceros', large: 'Seis dígitos' },
+  places: ['unidades', 'decenas', 'centenas', 'millares', 'decenas de millar', 'centenas de millar'],
+  say: {
+    pass: (pass, place) => `Pasada ${pass}: mirar solo la cifra de las ${place}.`,
+    push: (n, place, digit) => `${n}: su cifra de las ${place} es ${digit}, así que va a la cubeta ${digit}.`,
+    pushShort: (n, place) => `${n} no llega a las ${place}, así que cuenta como 0 y va a la cubeta 0.`,
+    collect: (digit, n, index) => `Recoger de la cubeta ${digit}: ${n} vuelve a la posición ${index}.`,
+    done: (passes, sorted) =>
+      passes === 0
+        ? `Listo. Todo eran ceros, no había nada que ordenar: ${sorted}.`
+        : `Listo. Ordenado en ${passes} ${passes > 1 ? 'pasadas' : 'pasada'}: ${sorted}.`,
+  },
+};

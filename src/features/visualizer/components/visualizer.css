@@ -1,0 +1,147 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: center;
+  margin-top: 64px;
+}
+
+.query {
+  flex: 0 1 640px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--soft);
+}
+
+.query:focus-within {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+.query input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-weight: 600;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dice {
+  flex: 0 0 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+@media (hover: hover) {
+  .dice:hover {
+    background: var(--empty);
+  }
+}
+
+.sort {
+  flex: 0 0 auto;
+  height: 48px;
+  padding: 0 clamp(16px, 3vw, 32px);
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--on-sand);
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+}
+
+.error {
+  margin-top: 8px;
+  color: var(--error);
+  font-weight: 600;
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 64px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+}
+
+.say {
+  flex: 1 1 380px;
+  font-size: clamp(24px, 2.7vw, 34px);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  min-height: 2.24em;
+  text-wrap: balance;
+}
+
+.stage-area {
+  margin-top: 24px;
+}
+
+@media (min-width: 760px) {
+  .intro {
+    flex-wrap: nowrap;
+    gap: 32px;
+  }
+
+  .say {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* On a phone the stage comes right after the narration and the player, so both are on the first screen. */
+@media (max-width: 600px) {
+  .visualizer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .controls {
+    margin-top: 40px;
+  }
+
+  .query {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    border-radius: 28px;
+  }
+
+  .query input {
+    flex: 1 1 100%;
+    padding: 0 8px;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .sort {
+    flex: 1;
+  }
+
+  .visualizer .dock {
+    order: 1;
+    margin-top: 24px;
+  }
+
+  .stage-area {
+    order: 2;
+  }
+}

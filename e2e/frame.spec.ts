@@ -40,3 +40,13 @@ test.describe('a browser in Portuguese', () => {
     await expect(page).toHaveURL(/\/pt-br\/$/);
   });
 });
+
+test('the page loads without errors, under the security policy of the host', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text().slice(0, 200)));
+  await page.goto('/pt-br/');
+  await page.evaluate(() => document.fonts.ready);
+  await page.getByRole('slider').fill('8');
+  expect(errors).toEqual([]);
+});
