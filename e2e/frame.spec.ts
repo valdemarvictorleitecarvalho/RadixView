@@ -13,7 +13,7 @@ for (const [address, lang] of [
     await page.goto(address);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-    await page.locator('[aria-pressed]').click();
+    await page.getByRole('button', { name: /theme|tema/ }).click();
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });
 }
@@ -23,7 +23,7 @@ test('the chosen language and theme are kept after a reload', async ({ page }) =
   await page.getByRole('button', { name: /^Language/ }).click();
   await page.getByRole('link', { name: 'Español' }).click();
   await expect(page).toHaveURL(/\/es\/$/);
-  await page.locator('[aria-pressed]').click();
+  await page.getByRole('button', { name: /theme|tema/ }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
   await page.goto('/');

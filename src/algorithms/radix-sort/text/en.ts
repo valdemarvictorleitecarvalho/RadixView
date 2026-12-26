@@ -13,6 +13,16 @@ export const en: RadixMessages = {
       tooFew: () => 'Type at least 2 numbers.',
       tooMany: () => 'Type at most 12 numbers.',
     },
+    code: {
+      heading: 'The code, line by line',
+      peek: 'Running line',
+      language: 'Code language',
+      rhythm: 'Step',
+      byNumber: 'by number',
+      byLine: 'by line',
+      show: 'Show the code',
+      hide: 'Hide the code',
+    },
   },
   player: {
     previous: 'Previous step',
@@ -24,6 +34,7 @@ export const en: RadixMessages = {
   },
   examples: { classic: 'Classic', repeated: 'Repeated', zeros: 'With zeros', large: 'Six digits' },
   places: ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands'],
+  variables: { max: 'max', exp: 'exp', digit: 'digit' },
   say: {
     pass: (pass, place) => `Pass ${pass}: look only at the ${place} digit.`,
     push: (n, place, digit) => `${n}: its ${place} digit is ${digit}, so it goes to bucket ${digit}.`,

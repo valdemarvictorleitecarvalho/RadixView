@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import type { DebuggerText, Listings, Variable } from '@/features/debugger';
 import type { ParseError } from './parse';
 import type { Step, Trace } from './types';
 
@@ -20,6 +21,10 @@ export type Algorithm = {
   /** One name per pass, for the timeline. */
   passNames: (passes: number) => readonly string[];
   Stage: ComponentType<StageProps>;
+  /** The code of the algorithm. Each step names the lines it runs. */
+  listings: Listings;
+  /** The variables of that code at a step. */
+  variables: (step: Step, values: readonly number[]) => readonly Variable[];
 };
 
 /** Text of the controls around the stage. */
@@ -30,4 +35,5 @@ export type VisualizerText = {
   sort: string;
   examples: string;
   errors: Record<ParseError['kind'], (token: string) => string>;
+  code: DebuggerText;
 };

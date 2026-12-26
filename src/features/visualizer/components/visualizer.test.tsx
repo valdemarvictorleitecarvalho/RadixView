@@ -19,6 +19,8 @@ const reading: Algorithm = {
   narrate: (step, values) => `reading ${values[step.hot ?? 0]}`,
   passNames: () => ['only pass'],
   Stage: ({ step }) => <p>stage at {step.hot}</p>,
+  listings: { java: [['a'], ['b'], ['c']], javascript: [['a'], ['b'], ['c']], python: [['a'], ['b'], ['c']] },
+  variables: () => [],
 };
 
 const text = {
@@ -32,6 +34,16 @@ const text = {
     tooLarge: (token: string) => `large ${token}`,
     tooFew: () => 'few',
     tooMany: () => 'many',
+  },
+  code: {
+    heading: 'Code',
+    peek: 'Running',
+    language: 'Language',
+    rhythm: 'Rhythm',
+    byNumber: 'number',
+    byLine: 'line',
+    show: 'Show',
+    hide: 'Hide',
   },
 };
 const playerText = {

@@ -13,6 +13,16 @@ export const es: RadixMessages = {
       tooFew: () => 'Escribe al menos 2 números.',
       tooMany: () => 'Escribe como máximo 12 números.',
     },
+    code: {
+      heading: 'El código, línea a línea',
+      peek: 'Línea en ejecución',
+      language: 'Lenguaje del código',
+      rhythm: 'Avanzar',
+      byNumber: 'por número',
+      byLine: 'por línea',
+      show: 'Ver el código',
+      hide: 'Ocultar el código',
+    },
   },
   player: {
     previous: 'Paso anterior',
@@ -24,6 +34,7 @@ export const es: RadixMessages = {
   },
   examples: { classic: 'Clásico', repeated: 'Repetidos', zeros: 'Con ceros', large: 'Seis dígitos' },
   places: ['unidades', 'decenas', 'centenas', 'millares', 'decenas de millar', 'centenas de millar'],
+  variables: { max: 'mayor', exp: 'exp', digit: 'cifra' },
   say: {
     pass: (pass, place) => `Pasada ${pass}: mirar solo la cifra de las ${place}.`,
     push: (n, place, digit) => `${n}: su cifra de las ${place} es ${digit}, así que va a la cubeta ${digit}.`,

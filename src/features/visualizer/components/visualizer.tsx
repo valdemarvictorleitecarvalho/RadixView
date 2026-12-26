@@ -7,9 +7,12 @@ import {
   useRef,
   useState,
 } from 'react';
+import { CODE_LANGUAGES, type CodeLanguage, CodePanel, Peek } from '@/features/debugger';
 import { PlayerDock, type PlayerText, usePlayer } from '@/features/player';
+import { readPreference, savePreference } from '@/shared/lib/storage';
 import { Icon } from '@/shared/ui/icon';
 import type { Algorithm, VisualizerText } from '../model/algorithm';
+import { byLine } from '../model/by-line';
 import { type ParseError, parseValues } from '../model/parse';
 import './visualizer.css';
 
@@ -26,10 +29,15 @@ type Props = Readonly<{
   examples: readonly [Example, ...Example[]];
   /** Extra controls beside the input. */
   controls?: ReactNode;
+  /** What is read below the visualizer, beside the code. */
+  lesson?: ReactNode;
 }>;
 
-const startsOf = (algorithm: Algorithm, values: readonly number[]) => {
-  const trace = algorithm.trace(values);
+const CODE_KEY = 'code-language';
+
+const startsOf = (algorithm: Algorithm, values: readonly number[], fine: boolean) => {
+  const coarse = algorithm.trace(values);
+  const trace = fine ? byLine(coarse) : coarse;
   const starts = trace.steps.flatMap((step, index) =>
     step.pass === (trace.steps[index - 1]?.pass ?? -1) ? [] : [index],
   );
@@ -41,11 +49,13 @@ const random = () => Array.from({ length: 8 }, () => Math.floor(Math.random() * 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Input, narration, stage and player of one algorithm. */
-export function Visualizer({ algorithm, text, playerText, examples, controls }: Props) {
+export function Visualizer({ algorithm, text, playerText, examples, controls, lesson }: Props) {
+  const [fine, setFine] = useState(false);
+  const [language, setLanguage] = useState<CodeLanguage>('java');
   const [values, setValues] = useState<readonly number[]>(examples[0].values);
   const [draft, setDraft] = useState(examples[0].values.join(', '));
   const [error, setError] = useState<ParseError>();
-  const { trace, starts } = useMemo(() => startsOf(algorithm, values), [algorithm, values]);
+  const { trace, starts } = useMemo(() => startsOf(algorithm, values, fine), [algorithm, values, fine]);
   const [state, send] = usePlayer(trace.steps.length, starts);
   const playNext = useRef(false);
 
@@ -53,6 +63,16 @@ export function Visualizer({ algorithm, text, playerText, examples, controls }: 
     send({ type: 'load', length: trace.steps.length, starts, play: playNext.current });
     playNext.current = false;
   }, [trace, starts, send]);
+
+  useEffect(() => {
+    const saved = CODE_LANGUAGES.find((option) => option === readPreference(CODE_KEY));
+    if (saved) setLanguage(saved);
+  }, []);
+
+  const chooseLanguage = (next: CodeLanguage) => {
+    savePreference(CODE_KEY, next);
+    setLanguage(next);
+  };
 
   // For one render after a new sort, the player still points into the old one.
   const at = Math.min(state.at, trace.steps.length - 1);
@@ -121,6 +141,7 @@ export function Visualizer({ algorithm, text, playerText, examples, controls }: 
         <p className="say" aria-live={state.playing ? 'off' : 'polite'}>
           {algorithm.narrate(step, values)}
         </p>
+        <Peek lines={algorithm.listings[language]} running={step.lines} label={text.code.peek} />
       </div>
       <div className="stage-area">
         <Stage key={values.join()} values={values} trace={trace} step={step} />
@@ -131,6 +152,19 @@ export function Visualizer({ algorithm, text, playerText, examples, controls }: 
         passes={algorithm.passNames(trace.passes)}
         text={playerText}
       />
+      <div className="below">
+        <CodePanel
+          listings={algorithm.listings}
+          language={language}
+          onLanguage={chooseLanguage}
+          byLine={fine}
+          onByLine={setFine}
+          running={step.lines}
+          variables={algorithm.variables(step, values)}
+          text={text.code}
+        />
+        {lesson}
+      </div>
     </div>
   );
 }

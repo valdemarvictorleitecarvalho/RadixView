@@ -9,6 +9,7 @@ export type RadixMessages = {
   examples: { classic: string; repeated: string; zeros: string; large: string };
   /** Names of the places, from units up. */
   places: readonly [string, string, string, string, string, string];
+  variables: { max: string; exp: string; digit: string };
   say: {
     pass: (pass: number, place: string) => string;
     push: (n: number, place: string, digit: number) => string;

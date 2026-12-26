@@ -30,7 +30,7 @@ Todas as fatias são `delegado`, a pedido do autor. Cada uma termina com `pnpm c
       Cobre: R4 / CA3        Teste: `pnpm test player && pnpm test:e2e player`
       Arquivos prováveis: src/features/player
       Trilha: delegado
-- [ ] F7: debugger em Java, JavaScript e Python, ritmo por linha
+- [x] F7: debugger em Java, JavaScript e Python, ritmo por linha
       Cobre: R5 / CA4, CA5   Teste: `pnpm test listings`
       Arquivos prováveis: src/features/debugger, src/algorithms/radix-sort/listings
       Trilha: delegado

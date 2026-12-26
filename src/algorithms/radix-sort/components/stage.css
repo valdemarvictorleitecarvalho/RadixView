@@ -3,6 +3,8 @@
   width: 100%;
   /* Room for the stage before its width is known, so the page does not jump. */
   min-height: 320px;
+  /* After a resize the numbers slide from their old places, which must not widen the page. */
+  overflow-x: clip;
 }
 
 .slot {

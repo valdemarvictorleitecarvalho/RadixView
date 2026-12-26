@@ -13,6 +13,16 @@ export const ptBr: RadixMessages = {
       tooFew: () => 'Digite pelo menos 2 números.',
       tooMany: () => 'Digite no máximo 12 números.',
     },
+    code: {
+      heading: 'O código, linha a linha',
+      peek: 'Linha em execução',
+      language: 'Linguagem do código',
+      rhythm: 'Avançar',
+      byNumber: 'por número',
+      byLine: 'por linha',
+      show: 'Ver o código',
+      hide: 'Esconder o código',
+    },
   },
   player: {
     previous: 'Passo anterior',
@@ -24,6 +34,7 @@ export const ptBr: RadixMessages = {
   },
   examples: { classic: 'Clássico', repeated: 'Repetidos', zeros: 'Com zeros', large: 'Seis dígitos' },
   places: ['unidades', 'dezenas', 'centenas', 'milhares', 'dezenas de milhar', 'centenas de milhar'],
+  variables: { max: 'maior', exp: 'exp', digit: 'dígito' },
   say: {
     pass: (pass, place) => `Passada ${pass}: olhar só a casa das ${place}.`,
     push: (n, place, digit) => `${n}: o dígito das ${place} é ${digit}, então vai para o balde ${digit}.`,
