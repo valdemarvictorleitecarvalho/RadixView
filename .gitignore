@@ -1,2 +1,22 @@
-node_modules
-dist
+# Dependencies and build output
+node_modules/
+.pnpm-store/
+build/
+dist/
+.react-router/
+coverage/
+.vercel/
+
+# Test reports
+playwright-report/
+test-results/
+.lighthouse/
+.vitest/
+
+# Local
+PROGRESS.md
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log

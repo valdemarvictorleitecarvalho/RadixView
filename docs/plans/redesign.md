@@ -6,7 +6,7 @@ Todas as fatias são `delegado`, a pedido do autor. Cada uma termina com `pnpm c
       Cobre: R10, R11        Teste: revisão visual em celular e desktop, claro e escuro
       Arquivos prováveis: docs/prototypes/
       Trilha: delegado
-- [ ] F1: esqueleto em React no lugar do webpack, com pipeline local e remoto
+- [x] F1: esqueleto em React no lugar do webpack, com pipeline local e remoto
       Cobre: R14 / CA11      Teste: `pnpm check && pnpm test:e2e`
       Arquivos prováveis: package.json, src/app, .husky/, .github/workflows/ci.yml, sonar-project.properties
       Trilha: delegado
