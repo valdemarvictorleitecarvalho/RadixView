@@ -1,5 +1,8 @@
 import type { RadixMessages } from './messages';
 
+/** "Millares" is the only masculine place. */
+const the = (place: string) => (place === 'millares' ? `los ${place}` : `las ${place}`);
+
 export const es: RadixMessages = {
   controls: {
     title: 'Radix Sort, paso a paso',
@@ -33,6 +36,7 @@ export const es: RadixMessages = {
     next: 'Paso siguiente',
     timeline: 'Línea de tiempo',
     speed: 'Velocidad',
+    goToPass: (pass) => `Ir a la pasada: ${pass}`,
   },
   examples: { classic: 'Clásico', repeated: 'Repetidos', zeros: 'Con ceros', large: 'Seis dígitos' },
   places: ['unidades', 'decenas', 'centenas', 'millares', 'decenas de millar', 'centenas de millar'],
@@ -42,18 +46,19 @@ export const es: RadixMessages = {
     bucket: (n) => `¿A qué cubeta va ${n}?`,
     counter: (n) => `¿Qué contador aumenta ${n}?`,
     right: (digit) => `Eso es, el ${digit}.`,
-    wrong: (n, place, digit) => `No: la cifra de las ${place} de ${n} es ${digit}, así que es el ${digit}.`,
+    wrong: (n, place, digit) => `No: la cifra de ${the(place)} de ${n} es ${digit}, así que es el ${digit}.`,
   },
   say: {
     count: (n, place, digit) =>
-      `${n}: su cifra de las ${place} es ${digit}, así que el contador ${digit} suma uno.`,
+      `${n}: su cifra de ${the(place)} es ${digit}, así que el contador ${digit} suma uno.`,
     sum: (digit, total) =>
       `Sumar el anterior: hasta la cifra ${digit} hay ${total} ${total === 1 ? 'número' : 'números'}.`,
     place: (n, index) => `De atrás hacia adelante: ${n} va a la posición ${index} de la salida.`,
     copy: () => 'Copiar la salida de vuelta al array.',
-    pass: (pass, place) => `Pasada ${pass}: mirar solo la cifra de las ${place}.`,
-    push: (n, place, digit) => `${n}: su cifra de las ${place} es ${digit}, así que va a la cubeta ${digit}.`,
-    pushShort: (n, place) => `${n} no llega a las ${place}, así que cuenta como 0 y va a la cubeta 0.`,
+    pass: (pass, place) => `Pasada ${pass}: mirar solo la cifra de ${the(place)}.`,
+    push: (n, place, digit) =>
+      `${n}: su cifra de ${the(place)} es ${digit}, así que va a la cubeta ${digit}.`,
+    pushShort: (n, place) => `${n} no llega a ${the(place)}, así que cuenta como 0 y va a la cubeta 0.`,
     collect: (digit, n, index) => `Recoger de la cubeta ${digit}: ${n} vuelve a la posición ${index}.`,
     done: (passes, sorted) =>
       passes === 0

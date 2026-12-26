@@ -7,7 +7,8 @@
 }
 
 .query {
-  flex: 0 1 640px;
+  flex: 1 1 360px;
+  max-width: 640px;
   min-width: 0;
   display: flex;
   align-items: center;
@@ -61,10 +62,8 @@
 }
 
 .examples {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
   border: 0;
+  cursor: pointer;
 }
 
 .error {
@@ -106,6 +105,10 @@
   min-height: 1.5em;
 }
 
+.challenge .question {
+  font-weight: 700;
+}
+
 .challenge fieldset {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -116,11 +119,6 @@
   border: 0;
 }
 
-.challenge legend {
-  margin-bottom: 8px;
-  font-weight: 700;
-}
-
 .challenge button {
   height: 48px;
   border-radius: 999px;
@@ -129,9 +127,14 @@
   font-size: 20px;
 }
 
-.challenge button:hover {
+.challenge button:not([aria-disabled="true"]):hover {
   background: var(--sand);
   color: var(--on-sand);
+}
+
+.challenge button[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.4;
 }
 
 .stage-area {
@@ -189,6 +192,7 @@
 
   .controls {
     margin-top: 40px;
+    gap: 12px 8px;
   }
 
   .query {

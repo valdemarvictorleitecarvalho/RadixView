@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { byLine } from './by-line';
+import { byLine, sameMoment } from './by-line';
 import type { Trace } from './types';
 
 const trace: Trace = {
@@ -21,5 +21,14 @@ describe('byLine', () => {
     const fine = byLine(trace).steps;
     expect(fine.map((step) => step.lines)).toEqual([['pass'], ['digit'], ['push']]);
     expect(fine.map((step) => step.places[0]?.zone)).toEqual(['array', 'array', 'bucket']);
+  });
+});
+
+describe('sameMoment', () => {
+  it('keeps the moment in both directions', () => {
+    expect(sameMoment(trace, 1, true)).toBe(2);
+    expect(sameMoment(trace, 1, false)).toBe(1);
+    expect(sameMoment(trace, 2, false)).toBe(1);
+    expect(sameMoment(trace, 0, true)).toBe(0);
   });
 });

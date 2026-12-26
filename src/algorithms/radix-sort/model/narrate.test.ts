@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { enabledLocales } from '@/config/locales';
+import { byLine } from '@/features/visualizer';
 import { radixMessages } from '../text';
 import { narrate } from './narrate';
 import { traceBuckets } from './trace-buckets';
@@ -26,6 +27,21 @@ describe('narrate', () => {
 
   it('says why a short number goes to bucket zero', () => {
     expect(say('push', 2, 2)).toBe('2 não chega às centenas, então conta como 0 e vai para o balde 0.');
+  });
+
+  it('names the same output position by number and by line', () => {
+    const places = (trace: ReturnType<typeof traceCounting>) =>
+      trace.steps
+        .filter((step) => step.kind === 'place')
+        .map((step) => narrate(radixMessages('pt-br'), step, values, passes));
+    const coarse = places(traceCounting(values));
+    expect(places(byLine(traceCounting(values)))).toEqual(coarse.flatMap((sentence) => [sentence, sentence]));
+  });
+
+  it('agrees with the gender of the place', () => {
+    const thousands = { kind: 'pass', pass: 3, exp: 1000, lines: [], places: [] };
+    expect(narrate(radixMessages('pt-br'), thousands, [1000], 4)).toContain('casa dos milhares');
+    expect(narrate(radixMessages('es'), thousands, [1000], 4)).toContain('cifra de los millares');
   });
 
   it.each(enabledLocales)('has a sentence for every counting step in %s', (locale) => {

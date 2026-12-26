@@ -1,5 +1,9 @@
 import type { RadixMessages } from './messages';
 
+/** "Milhares" is the only masculine place. */
+const de = (place: string) => (place === 'milhares' ? `dos ${place}` : `das ${place}`);
+const a = (place: string) => (place === 'milhares' ? `aos ${place}` : `às ${place}`);
+
 export const ptBr: RadixMessages = {
   controls: {
     title: 'Radix Sort, passo a passo',
@@ -33,6 +37,7 @@ export const ptBr: RadixMessages = {
     next: 'Próximo passo',
     timeline: 'Linha do tempo',
     speed: 'Velocidade',
+    goToPass: (pass) => `Ir para a passada: ${pass}`,
   },
   examples: { classic: 'Clássico', repeated: 'Repetidos', zeros: 'Com zeros', large: 'Seis dígitos' },
   places: ['unidades', 'dezenas', 'centenas', 'milhares', 'dezenas de milhar', 'centenas de milhar'],
@@ -42,18 +47,18 @@ export const ptBr: RadixMessages = {
     bucket: (n) => `Para qual balde vai ${n}?`,
     counter: (n) => `Qual contador ${n} aumenta?`,
     right: (digit) => `Isso, é o ${digit}.`,
-    wrong: (n, place, digit) => `Não: o dígito das ${place} de ${n} é ${digit}, então é o ${digit}.`,
+    wrong: (n, place, digit) => `Não: o dígito ${de(place)} de ${n} é ${digit}, então é o ${digit}.`,
   },
   say: {
     count: (n, place, digit) =>
-      `${n}: o dígito das ${place} é ${digit}, então o contador ${digit} ganha mais um.`,
+      `${n}: o dígito ${de(place)} é ${digit}, então o contador ${digit} ganha mais um.`,
     sum: (digit, total) =>
       `Somar com o anterior: até o dígito ${digit} há ${total} ${total === 1 ? 'número' : 'números'}.`,
     place: (n, index) => `De trás para frente: ${n} vai para a posição ${index} da saída.`,
     copy: () => 'Copiar a saída de volta para o array.',
-    pass: (pass, place) => `Passada ${pass}: olhar só a casa das ${place}.`,
-    push: (n, place, digit) => `${n}: o dígito das ${place} é ${digit}, então vai para o balde ${digit}.`,
-    pushShort: (n, place) => `${n} não chega às ${place}, então conta como 0 e vai para o balde 0.`,
+    pass: (pass, place) => `Passada ${pass}: olhar só a casa ${de(place)}.`,
+    push: (n, place, digit) => `${n}: o dígito ${de(place)} é ${digit}, então vai para o balde ${digit}.`,
+    pushShort: (n, place) => `${n} não chega ${a(place)}, então conta como 0 e vai para o balde 0.`,
     collect: (digit, n, index) => `Recolher do balde ${digit}: ${n} volta para a posição ${index}.`,
     done: (passes, sorted) =>
       passes === 0

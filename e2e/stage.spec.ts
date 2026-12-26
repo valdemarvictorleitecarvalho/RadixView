@@ -67,10 +67,17 @@ test('a refused list is explained', async ({ page }) => {
   await expect(page.locator('.chip')).toHaveCount(8);
 });
 
-for (const width of [320, 390, 768, 1440]) {
-  test(`twelve numbers of six digits are not cut at ${width}px`, async ({ page }) => {
+for (const [width, mode] of [320, 390, 768, 1440].flatMap(
+  (w) =>
+    [
+      [w, 'Baldes'],
+      [w, 'Contagem'],
+    ] as const,
+)) {
+  test(`twelve numbers of six digits are not cut at ${width}px in ${mode}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await open(page);
+    await page.getByRole('button', { name: mode }).click();
     const numbers = Array.from({ length: 12 }, (_, i) => 999_999 - i * 80_808).join(', ');
     await page.getByLabel('Números, separados por vírgula').fill(numbers);
     await page.getByRole('button', { name: 'Ordenar' }).click();
@@ -95,4 +102,52 @@ test('the stage has no accessibility violation in the middle of a sort', async (
   await open(page);
   await page.getByRole('slider', { name: 'Linha do tempo' }).fill('6');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test('typing another list while it plays goes back to the start', async ({ page }) => {
+  await open(page);
+  await page.getByRole('slider').fill('5');
+  await page.getByRole('button', { name: 'Tocar' }).click();
+  await page.getByLabel('Números, separados por vírgula').fill('1');
+
+  await expect(page.locator('.say')).toHaveText('Passada 1: olhar só a casa das unidades.');
+  await expect(page.getByRole('button', { name: 'Tocar' })).toBeVisible();
+});
+
+test('a list already sorted stays sorted', async ({ page }) => {
+  await open(page);
+  await page.getByLabel('Números, separados por vírgula').fill('1 2 3');
+  await page.getByRole('button', { name: 'Ordenar' }).click();
+  await expect(page.locator('.chip')).toHaveCount(3);
+  const timeline = page.getByRole('slider');
+  await timeline.fill((await timeline.getAttribute('max')) as string);
+  await expect(page.locator('.say')).toHaveText('Pronto. Ordenado em 1 passada: 1, 2, 3.');
+});
+
+test.describe('with reduced motion', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+  test('nothing flies and a new list does not play by itself', async ({ page }) => {
+    await open(page);
+    await page.getByRole('button', { name: 'Sortear números' }).click();
+
+    await expect(page.getByRole('button', { name: 'Tocar' })).toBeVisible();
+    await expect(page.locator('.mx').first()).toHaveCSS('transition-duration', '0s');
+  });
+});
+
+test('the pass names jump to their pass, and the timeline keeps the shortcuts', async ({ page }) => {
+  await open(page);
+  await page.getByRole('button', { name: 'Ir para a passada: dezenas' }).click();
+  await expect(page.locator('.say')).toHaveText('Passada 2: olhar só a casa das dezenas.');
+
+  await page.getByRole('slider').focus();
+  await page.keyboard.press('Shift+ArrowRight');
+  await expect(page.locator('.say')).toHaveText('Passada 3: olhar só a casa das centenas.');
+});
+
+test('an example is chosen from the list', async ({ page }) => {
+  await open(page);
+  await page.getByRole('combobox', { name: 'Exemplos prontos' }).selectOption({ label: 'Seis dígitos' });
+  await expect(page.locator('.chip[data-n="918273"]')).toBeAttached();
 });

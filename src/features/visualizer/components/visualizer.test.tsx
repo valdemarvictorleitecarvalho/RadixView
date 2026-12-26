@@ -56,6 +56,7 @@ const playerText = {
   next: 'Next',
   timeline: 'Timeline',
   speed: 'Speed',
+  goToPass: (pass: string) => `Go to ${pass}`,
 };
 
 beforeAll(() => vi.stubGlobal('matchMedia', () => ({ matches: true })));

@@ -70,7 +70,7 @@ export function CodePanel({
           ))}
         </fieldset>
         {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the code scrolls sideways, and the keyboard must reach it */}
-        <section className="code" tabIndex={0} aria-label={CODE_LANGUAGE_NAMES[language]}>
+        <section className="code" data-own-keys tabIndex={0} aria-label={CODE_LANGUAGE_NAMES[language]}>
           {listings[language].map((line, index) => (
             <div
               // biome-ignore lint/suspicious/noArrayIndexKey: a line is its position

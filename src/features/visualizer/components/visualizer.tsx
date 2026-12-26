@@ -8,12 +8,13 @@ import {
   useState,
 } from 'react';
 import { CODE_LANGUAGES, type CodeLanguage, CodePanel, Peek } from '@/features/debugger';
-import { PlayerDock, type PlayerText, usePlayer } from '@/features/player';
+import { OWN_KEYS, PlayerDock, type PlayerText, usePlayer } from '@/features/player';
 import { readPreference, savePreference } from '@/shared/lib/storage';
 import { Icon } from '@/shared/ui/icon';
 import type { Algorithm, VisualizerText } from '../model/algorithm';
-import { byLine } from '../model/by-line';
+import { byLine, sameMoment } from '../model/by-line';
 import { type ParseError, parseValues } from '../model/parse';
+import type { Trace } from '../model/types';
 import './visualizer.css';
 
 /** A ready list of numbers, to try a case without typing it. */
@@ -53,7 +54,7 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
   const [fine, setFine] = useState(false);
   const [language, setLanguage] = useState<CodeLanguage>('java');
   const [challenging, setChallenging] = useState(false);
-  const [feedback, setFeedback] = useState<{ at: number; text: string }>();
+  const [feedback, setFeedback] = useState<{ trace: Trace; at: number; text: string }>();
   const [values, setValues] = useState<readonly number[]>(examples[0].values);
   const [draft, setDraft] = useState(examples[0].values.join(', '));
   const [error, setError] = useState<ParseError>();
@@ -61,9 +62,12 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
   const [state, send] = usePlayer(trace.steps.length, starts);
   const playNext = useRef(false);
 
+  const resumeAt = useRef(0);
+
   useEffect(() => {
-    send({ type: 'load', length: trace.steps.length, starts, play: playNext.current });
+    send({ type: 'load', length: trace.steps.length, starts, play: playNext.current, at: resumeAt.current });
     playNext.current = false;
+    resumeAt.current = 0;
   }, [trace, starts, send]);
 
   // The steps that a challenge holds back: the first one of each move that can be guessed.
@@ -97,13 +101,14 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
 
   const answer = (guess: number) => {
     if (!asked) return;
-    setFeedback({ at: at + 1, text: algorithm.challenge.feedback(asked, values, guess) });
+    setFeedback({ trace, at: at + 1, text: algorithm.challenge.feedback(asked, values, guess) });
     send({ type: 'answer' });
   };
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (/^\d$/.test(event.key) && !(event.target as Element).closest('input')) answer(Number(event.key));
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (/^\d$/.test(event.key) && !(event.target as Element).closest(OWN_KEYS)) answer(Number(event.key));
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -153,14 +158,24 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
             {text.sort}
           </button>
         </form>
-        <fieldset className="examples">
-          <legend className="sr">{text.examples}</legend>
-          {examples.map((example) => (
-            <button key={example.name} type="button" className="soft" onClick={() => load(example.values)}>
+        <select
+          className="soft examples"
+          aria-label={text.examples}
+          value=""
+          onChange={(event) => {
+            const example = examples[Number(event.target.value)];
+            if (example) load(example.values);
+          }}
+        >
+          <option value="" disabled>
+            {text.examples}
+          </option>
+          {examples.map((example, index) => (
+            <option key={example.name} value={index}>
               {example.name}
-            </button>
+            </option>
           ))}
-        </fieldset>
+        </select>
         <button
           type="button"
           className="soft challenge-toggle"
@@ -185,27 +200,30 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
         </p>
         <Peek lines={algorithm.listings[language]} running={step.lines} label={text.code.peek} />
       </div>
-      {(challenging || feedback?.at === at) && (
+      {challenging && (
         <div className="challenge">
-          <p role="status">{feedback?.at === at ? feedback.text : ''}</p>
-          {asked && (
-            <fieldset>
-              <legend>{algorithm.challenge.question(asked, values)}</legend>
-              <span className="sr">{text.answers}</span>
-              {Array.from({ length: 10 }, (_, digit) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: an answer is its digit
-                <button key={digit} type="button" onClick={() => answer(digit)}>
-                  {digit}
-                </button>
-              ))}
-            </fieldset>
-          )}
+          {/* Both sentences are announced: what became of the last guess and what is asked now. */}
+          <div role="status">
+            <p>{feedback?.trace === trace && feedback.at === at ? feedback.text : ''}</p>
+            <p className="question">{asked ? algorithm.challenge.question(asked, values) : ''}</p>
+          </div>
+          <fieldset>
+            <legend className="sr">{text.answers}</legend>
+            {Array.from({ length: 10 }, (_, digit) => (
+              // `aria-disabled` keeps the focus on the button between two questions.
+              // biome-ignore lint/suspicious/noArrayIndexKey: an answer is its digit
+              <button key={digit} type="button" aria-disabled={!asked} onClick={() => answer(digit)}>
+                {digit}
+              </button>
+            ))}
+          </fieldset>
         </div>
       )}
       <div className="stage-area">
         <Stage key={values.join()} values={values} trace={trace} step={step} />
       </div>
       <PlayerDock
+        blocked={asked !== undefined}
         state={{ ...state, at, starts }}
         send={send}
         passes={algorithm.passNames(trace.passes)}
@@ -217,7 +235,11 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
           language={language}
           onLanguage={chooseLanguage}
           byLine={fine}
-          onByLine={setFine}
+          onByLine={(next) => {
+            if (next === fine) return;
+            resumeAt.current = sameMoment(algorithm.trace(values), at, next);
+            setFine(next);
+          }}
           running={step.lines}
           variables={algorithm.variables(step, values)}
           text={text.code}

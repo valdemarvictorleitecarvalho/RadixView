@@ -19,10 +19,9 @@ export function narrate(text: RadixMessages, step: Step, values: readonly number
       return text.say.count(n, place, digit);
     case 'sum':
       return text.say.sum(digit, step.counts?.[digit] ?? 0);
-    case 'place': {
-      const at = step.places[step.hot ?? 0];
-      return text.say.place(n, at && at.zone !== 'bucket' ? at.index : 0);
-    }
+    case 'place':
+      // The counter already points at the position, also on the line before the number gets there.
+      return text.say.place(n, step.counts?.[digit] ?? 0);
     case 'copy':
       return text.say.copy();
     default:

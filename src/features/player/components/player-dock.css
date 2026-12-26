@@ -54,8 +54,12 @@
   text-align: center;
 }
 
-.seg span {
+.seg button {
   display: block;
+  width: 100%;
+  min-height: 32px;
+  font-weight: inherit;
+  color: inherit;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -68,7 +72,7 @@
 .seg i {
   display: block;
   height: 8px;
-  margin-top: 4px;
+  margin-block: 2px 6px;
   border-radius: 8px;
   background: var(--empty);
   overflow: hidden;
@@ -85,14 +89,14 @@
 
 .line input {
   position: absolute;
-  inset: 0;
+  inset: auto 0 0;
   width: 100%;
-  height: 100%;
+  height: 20px;
   opacity: 0;
   cursor: pointer;
 }
 
-.line:focus-within {
+.line:has(input:focus-visible) {
   outline: 3px solid var(--accent);
   border-radius: 12px;
 }

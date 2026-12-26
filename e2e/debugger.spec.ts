@@ -59,3 +59,17 @@ for (const width of [320, 390]) {
     }
   });
 }
+
+test('changing the rhythm keeps the moment, and the arrows scroll the focused code', async ({ page }) => {
+  await page.getByRole('slider').fill('12');
+  const sentence = (await page.locator('.say').textContent()) as string;
+
+  await page.getByRole('button', { name: 'por linha' }).click();
+  await expect(page.locator('.say')).toHaveText(sentence);
+  await page.getByRole('button', { name: 'por número' }).click();
+  await expect(page.locator('.say')).toHaveText(sentence);
+
+  await page.locator('.code').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('.say')).toHaveText(sentence);
+});

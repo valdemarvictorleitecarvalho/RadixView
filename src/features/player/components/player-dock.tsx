@@ -11,6 +11,8 @@ export type PlayerText = {
   next: string;
   timeline: string;
   speed: string;
+  /** Name of the button that jumps to a pass. */
+  goToPass: (pass: string) => string;
 };
 
 type Props = Readonly<{
@@ -19,10 +21,12 @@ type Props = Readonly<{
   /** One name per pass, in the order of `state.starts`. */
   passes: readonly string[];
   text: PlayerText;
+  /** A question waits for an answer, so there is no going forward. */
+  blocked?: boolean;
 }>;
 
 /** Previous, play, next, a timeline split by pass, and the speed. */
-export function PlayerDock({ state, send, passes, text }: Props) {
+export function PlayerDock({ state, send, passes, text, blocked }: Props) {
   const { at, playing, speed, length, starts } = state;
   const current = starts.findLastIndex((start) => start <= at);
 
@@ -40,11 +44,18 @@ export function PlayerDock({ state, send, passes, text }: Props) {
         type="button"
         className="key play"
         aria-label={playing ? text.pause : text.play}
+        disabled={blocked}
         onClick={() => send({ type: 'toggle' })}
       >
         <Icon name={playing ? 'pause' : 'play'} />
       </button>
-      <button type="button" className="key" aria-label={text.next} onClick={() => send({ type: 'next' })}>
+      <button
+        type="button"
+        className="key"
+        aria-label={text.next}
+        disabled={blocked}
+        onClick={() => send({ type: 'next' })}
+      >
         <Icon name="next" />
       </button>
       <div className="line">
@@ -54,7 +65,13 @@ export function PlayerDock({ state, send, passes, text }: Props) {
           const done = Math.min(Math.max((at - start) / Math.max(end - start, 1), 0), 1);
           return (
             <div key={name} className={pass === current ? 'seg on' : 'seg'}>
-              <span>{name}</span>
+              <button
+                type="button"
+                aria-label={text.goToPass(name)}
+                onClick={() => send({ type: 'seek', at: start })}
+              >
+                {name}
+              </button>
               <i>
                 <u style={{ transform: `scaleX(${done})` }} />
               </i>

@@ -46,8 +46,9 @@ Todas as fatias são `delegado`, a pedido do autor. Cada uma termina com `pnpm c
       Cobre: R7 / CA7        Teste: `pnpm test:e2e challenge`
       Arquivos prováveis: src/features/player, src/features/challenge
       Trilha: delegado
-- [ ] F11: auditoria (axe, Lighthouse, tamanhos de tela), revisão independente e PR
+- [x] F11: auditoria (axe, Lighthouse, tamanhos de tela), revisão independente e PR
       Cobre: R11 / CA9       Teste: `pnpm verify`
+      Lighthouse mobile em /pt-br/ (local): 100 desempenho, 100 acessibilidade; LCP 0,9 s, CLS 0,001.
       Trilha: delegado
 - [ ] F12: Vercel no ar, depois desativar o GitHub Pages e apagar `gh-pages`
       Cobre: R15             Teste: abrir o endereço novo; o antigo responde 404
@@ -61,3 +62,5 @@ Depois de tudo: README, em uma sessão à parte.
 - Commits sem linha de coautor.
 - Visual aprovado em 2026-12-26: `docs/prototypes/Main.dc.html` é a referência (cartaz; algarismos gigantes como baldes; degradê `#9dffab` → `#00b49c`; Google Sans Flex arredondada; espaçamento 8/16/24/32/64).
 - Animação em transições CSS, sem a biblioteca Motion: o protótipo mostrou que basta, e respeita `prefers-reduced-motion` com uma regra.
+- Os exemplos prontos viraram um seletor, para os controles caberem em uma linha e o player ficar na primeira tela.
+- O avanço por passada na tela é o nome de cada passada na linha do tempo (Shift+setas no teclado).

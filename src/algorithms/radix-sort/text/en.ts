@@ -33,6 +33,7 @@ export const en: RadixMessages = {
     next: 'Next step',
     timeline: 'Timeline',
     speed: 'Speed',
+    goToPass: (pass) => `Go to the pass: ${pass}`,
   },
   examples: { classic: 'Classic', repeated: 'Repeated', zeros: 'With zeros', large: 'Six digits' },
   places: ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands'],
