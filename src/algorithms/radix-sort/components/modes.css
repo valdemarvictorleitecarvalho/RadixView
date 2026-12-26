@@ -1,0 +1,22 @@
+.modes {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--soft);
+}
+
+.modes button {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--mute);
+}
+
+.modes button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}

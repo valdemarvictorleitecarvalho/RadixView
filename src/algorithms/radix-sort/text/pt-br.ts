@@ -35,7 +35,14 @@ export const ptBr: RadixMessages = {
   examples: { classic: 'Clássico', repeated: 'Repetidos', zeros: 'Com zeros', large: 'Seis dígitos' },
   places: ['unidades', 'dezenas', 'centenas', 'milhares', 'dezenas de milhar', 'centenas de milhar'],
   variables: { max: 'maior', exp: 'exp', digit: 'dígito' },
+  modes: { label: 'Como separar os números', buckets: 'Baldes', counting: 'Contagem' },
   say: {
+    count: (n, place, digit) =>
+      `${n}: o dígito das ${place} é ${digit}, então o contador ${digit} ganha mais um.`,
+    sum: (digit, total) =>
+      `Somar com o anterior: até o dígito ${digit} há ${total} ${total === 1 ? 'número' : 'números'}.`,
+    place: (n, index) => `De trás para frente: ${n} vai para a posição ${index} da saída.`,
+    copy: () => 'Copiar a saída de volta para o array.',
     pass: (pass, place) => `Passada ${pass}: olhar só a casa das ${place}.`,
     push: (n, place, digit) => `${n}: o dígito das ${place} é ${digit}, então vai para o balde ${digit}.`,
     pushShort: (n, place) => `${n} não chega às ${place}, então conta como 0 e vai para o balde 0.`,

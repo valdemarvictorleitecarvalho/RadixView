@@ -3,6 +3,7 @@ import { enabledLocales } from '@/config/locales';
 import { radixMessages } from '../text';
 import { narrate } from './narrate';
 import { traceBuckets } from './trace-buckets';
+import { traceCounting } from './trace-counting';
 
 describe('narrate', () => {
   const values = [170, 45, 2];
@@ -25,6 +26,11 @@ describe('narrate', () => {
 
   it('says why a short number goes to bucket zero', () => {
     expect(say('push', 2, 2)).toBe('2 não chega às centenas, então conta como 0 e vai para o balde 0.');
+  });
+
+  it.each(enabledLocales)('has a sentence for every counting step in %s', (locale) => {
+    for (const step of traceCounting(values).steps)
+      expect(narrate(radixMessages(locale), step, values, passes)).not.toContain('undefined');
   });
 
   it.each(enabledLocales)('has a sentence for every step in %s', (locale) => {

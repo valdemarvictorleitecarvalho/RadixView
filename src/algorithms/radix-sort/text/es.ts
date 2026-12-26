@@ -35,7 +35,14 @@ export const es: RadixMessages = {
   examples: { classic: 'Clásico', repeated: 'Repetidos', zeros: 'Con ceros', large: 'Seis dígitos' },
   places: ['unidades', 'decenas', 'centenas', 'millares', 'decenas de millar', 'centenas de millar'],
   variables: { max: 'mayor', exp: 'exp', digit: 'cifra' },
+  modes: { label: 'Cómo separar los números', buckets: 'Cubetas', counting: 'Conteo' },
   say: {
+    count: (n, place, digit) =>
+      `${n}: su cifra de las ${place} es ${digit}, así que el contador ${digit} suma uno.`,
+    sum: (digit, total) =>
+      `Sumar el anterior: hasta la cifra ${digit} hay ${total} ${total === 1 ? 'número' : 'números'}.`,
+    place: (n, index) => `De atrás hacia adelante: ${n} va a la posición ${index} de la salida.`,
+    copy: () => 'Copiar la salida de vuelta al array.',
     pass: (pass, place) => `Pasada ${pass}: mirar solo la cifra de las ${place}.`,
     push: (n, place, digit) => `${n}: su cifra de las ${place} es ${digit}, así que va a la cubeta ${digit}.`,
     pushShort: (n, place) => `${n} no llega a las ${place}, así que cuenta como 0 y va a la cubeta 0.`,

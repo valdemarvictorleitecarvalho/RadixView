@@ -10,6 +10,7 @@ export type RadixMessages = {
   /** Names of the places, from units up. */
   places: readonly [string, string, string, string, string, string];
   variables: { max: string; exp: string; digit: string };
+  modes: { label: string; buckets: string; counting: string };
   say: {
     pass: (pass: number, place: string) => string;
     push: (n: number, place: string, digit: number) => string;
@@ -17,5 +18,9 @@ export type RadixMessages = {
     pushShort: (n: number, place: string) => string;
     collect: (digit: number, n: number, index: number) => string;
     done: (passes: number, sorted: string) => string;
+    count: (n: number, place: string, digit: number) => string;
+    sum: (digit: number, total: number) => string;
+    place: (n: number, index: number) => string;
+    copy: () => string;
   };
 };

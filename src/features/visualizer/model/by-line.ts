@@ -11,7 +11,7 @@ export function byLine(trace: Trace): Trace {
       const before = trace.steps[index - 1];
       return step.lines.map((line, at) => ({
         ...step,
-        ...(before && at < step.lines.length - 1 && { places: before.places, counts: before.counts }),
+        ...(before && at < step.lines.length - 1 && { places: before.places }),
         lines: [line],
       }));
     }),

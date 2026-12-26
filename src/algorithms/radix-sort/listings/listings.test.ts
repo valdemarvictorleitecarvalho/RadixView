@@ -5,7 +5,9 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { CODE_LANGUAGES, type CodeLanguage, type Listings } from '@/features/debugger';
 import { traceBuckets } from '../model/trace-buckets';
+import { traceCounting } from '../model/trace-counting';
 import { bucketListings } from './buckets';
+import { countingListings } from './counting';
 
 const folder = mkdtempSync(join(tmpdir(), 'listings-'));
 afterAll(() => rmSync(folder, { recursive: true, force: true }));
@@ -58,11 +60,13 @@ function check(listings: Listings, language: CodeLanguage) {
 describe.each(CODE_LANGUAGES)('the %s listing', (language) => {
   it('sorts with buckets', { timeout: 30_000 }, () => check(bucketListings, language));
 
-  it('has a line for every key that a step runs', () => {
-    const keys = bucketListings[language].map(([, key]) => key);
-    for (const step of traceBuckets([21, 3]).steps) {
-      // `buckets` is created inside the loop of the pass in every language.
-      for (const line of step.lines) expect(keys).toContain(line);
-    }
+  it('sorts with counting', { timeout: 30_000 }, () => check(countingListings, language));
+
+  it.each([
+    ['buckets', bucketListings, traceBuckets],
+    ['counting', countingListings, traceCounting],
+  ] as const)('has a line for every key that a %s step runs', (_, listings, trace) => {
+    const keys = listings[language].map(([, key]) => key);
+    for (const step of trace([21, 3]).steps) for (const line of step.lines) expect(keys).toContain(line);
   });
 });

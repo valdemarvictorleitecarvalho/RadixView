@@ -129,3 +129,21 @@
   text-decoration-thickness: 4px;
   text-underline-offset: 5px;
 }
+
+.counter {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  min-width: 34px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  translate: -50% 0;
+  text-align: center;
+  font: 700 15px var(--mono);
+}
+
+.counter.on {
+  background: var(--ink);
+  color: var(--bg);
+}

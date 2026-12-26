@@ -35,7 +35,13 @@ export const en: RadixMessages = {
   examples: { classic: 'Classic', repeated: 'Repeated', zeros: 'With zeros', large: 'Six digits' },
   places: ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands'],
   variables: { max: 'max', exp: 'exp', digit: 'digit' },
+  modes: { label: 'How to group the numbers', buckets: 'Buckets', counting: 'Counting' },
   say: {
+    count: (n, place, digit) => `${n}: its ${place} digit is ${digit}, so counter ${digit} goes up by one.`,
+    sum: (digit, total) =>
+      `Add the previous one: up to digit ${digit} there ${total === 1 ? 'is 1 number' : `are ${total} numbers`}.`,
+    place: (n, index) => `From the end: ${n} goes to position ${index} of the output.`,
+    copy: () => 'Copy the output back to the array.',
     pass: (pass, place) => `Pass ${pass}: look only at the ${place} digit.`,
     push: (n, place, digit) => `${n}: its ${place} digit is ${digit}, so it goes to bucket ${digit}.`,
     pushShort: (n, place) => `${n} has no ${place} digit, so it counts as 0 and goes to bucket 0.`,
