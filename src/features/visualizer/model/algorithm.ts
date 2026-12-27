@@ -19,6 +19,9 @@ export type Challenge = {
   feedback: (step: Step, values: readonly number[], guess: number) => string;
 };
 
+/** A pass as the timeline names it: `label` is what fits on screen. */
+export type PassName = { name: string; label: string };
+
 /**
  * Everything that makes one algorithm. The visualizer and the player know only this, so another algorithm is a new
  * object of this type on its own page.
@@ -27,8 +30,8 @@ export type Algorithm = {
   trace: (values: readonly number[]) => Trace;
   /** One sentence that explains a step. */
   narrate: (step: Step, values: readonly number[]) => string;
-  /** One name per pass, for the timeline. */
-  passNames: (passes: number) => readonly string[];
+  /** One name per pass, for the timeline, with the text it has room to show. */
+  passNames: (passes: number) => readonly PassName[];
   Stage: ComponentType<StageProps>;
   challenge: Challenge;
   /** The code of the algorithm. Each step names the lines it runs. */

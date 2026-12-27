@@ -81,8 +81,32 @@
   padding-top: 24px;
 }
 
-.say {
+.told {
   flex: 1 1 380px;
+  min-width: 0;
+}
+
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 8px;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.now div {
+  display: flex;
+  gap: 6px;
+}
+
+.now dd {
+  color: var(--ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.say {
   font-size: clamp(24px, 2.7vw, 34px);
   line-height: 1.12;
   font-weight: 700;
@@ -172,9 +196,8 @@
     gap: 32px;
   }
 
-  .say {
+  .told {
     flex: 1 1 0;
-    min-width: 0;
   }
 }
 

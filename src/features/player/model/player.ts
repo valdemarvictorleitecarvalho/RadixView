@@ -15,17 +15,9 @@ export type PlayerState = {
 /** What can be asked of the player. */
 export type PlayerAction =
   | {
-      type:
-        | 'toggle'
-        | 'pause'
-        | 'tick'
-        | 'next'
-        | 'previous'
-        | 'nextPass'
-        | 'previousPass'
-        | 'speed'
-        | 'answer';
+      type: 'toggle' | 'pause' | 'tick' | 'next' | 'previous' | 'nextPass' | 'previousPass' | 'speed';
     }
+  | { type: 'answer'; to: number }
   | { type: 'seek'; at: number }
   | { type: 'load'; length: number; starts: readonly number[]; play?: boolean; at?: number }
   | { type: 'stops'; stops: readonly number[] };
@@ -66,7 +58,8 @@ export function playerReducer(state: PlayerState, action: PlayerAction): PlayerS
     case 'next':
       return goTo(state, state.stops.includes(at + 1) ? at : at + 1);
     case 'answer':
-      return goTo(state, at + 1);
+      // By line, one move takes more than one step.
+      return goTo(state, action.to);
     case 'stops':
       return { ...state, stops: action.stops };
     case 'previous':

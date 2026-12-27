@@ -44,3 +44,19 @@ test('asks about the counters too, and forgets the feedback when the mode change
 
   await expect(page.getByText('Isso, é o 0.')).toHaveCount(0);
 });
+
+test('by line, the answer takes the number to its bucket and keeps the explanation', async ({ page }) => {
+  // On a phone the code, and with it the rhythm, is shown only when asked.
+  const reveal = page.getByRole('button', { name: 'Ver o código' });
+  if (await reveal.isVisible()) await reveal.click();
+  await page.getByRole('button', { name: 'por linha' }).click();
+  // The first pass runs two lines before the first number.
+  const next = page.getByRole('button', { name: 'Próximo passo' });
+  await next.click();
+  await expect(page.getByText('Para qual balde vai 170?')).toBeVisible();
+
+  await page.keyboard.press('5');
+
+  await expect(page.locator(chip)).toHaveAttribute('data-zone', 'bucket');
+  await expect(page.getByText('Não: o dígito das unidades de 170 é 0, então é o 0.')).toBeVisible();
+});

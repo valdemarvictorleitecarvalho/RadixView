@@ -52,5 +52,5 @@ it('only passes a stop when it is answered', () => {
   const stops: PlayerAction = { type: 'stops', stops: [1] };
   expect(run(stops, { type: 'next' }).at).toBe(0);
   expect(run(stops, { type: 'toggle' }, { type: 'tick' })).toMatchObject({ at: 0, playing: false });
-  expect(run(stops, { type: 'answer' }).at).toBe(1);
+  expect(run(stops, { type: 'answer', to: 2 }).at).toBe(2);
 });

@@ -41,6 +41,17 @@
   font-weight: 700;
 }
 
+.peek .ln.on {
+  border-radius: 16px;
+  padding-block: 6px;
+}
+
+.peek .ln.on code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
 .code-panel h2 {
   margin-bottom: 24px;
 }
@@ -165,14 +176,13 @@
     padding: 6px 12px;
   }
 
-  .peek .ln:not(.on) {
-    display: none;
+  /* Alone on screen, the running line needs no indentation, which would only push it under its number. */
+  .peek .ln.on code {
+    white-space: normal;
   }
 
-  .peek .ln code {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    line-height: 1.5;
+  .peek .ln:not(.on) {
+    display: none;
   }
 
   .reveal {

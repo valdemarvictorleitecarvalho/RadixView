@@ -21,7 +21,12 @@ export type DebuggerText = {
 };
 
 /** A variable of the code and its value in the step. */
-export type Variable = { name: string; value: string | number };
+export type Variable = {
+  name: string;
+  value: string | number;
+  /** Also shown beside the narration, where it is seen without opening the code. */
+  beside?: boolean;
+};
 
 type Props = Readonly<{
   listings: Listings;

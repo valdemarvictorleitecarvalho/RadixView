@@ -18,8 +18,8 @@ export type PlayerText = {
 type Props = Readonly<{
   state: PlayerState;
   send: Dispatch<PlayerAction>;
-  /** One name per pass, in the order of `state.starts`. */
-  passes: readonly string[];
+  /** One name per pass, in the order of `state.starts`, and the text that fits the segment. */
+  passes: readonly { name: string; label: string }[];
   text: PlayerText;
   /** A question waits for an answer, so there is no going forward. */
   blocked?: boolean;
@@ -59,7 +59,7 @@ export function PlayerDock({ state, send, passes, text, blocked }: Props) {
         <Icon name="next" />
       </button>
       <div className="line">
-        {passes.map((name, pass) => {
+        {passes.map(({ name, label }, pass) => {
           const start = starts[pass] ?? 0;
           const end = starts[pass + 1] ?? length - 1;
           const done = Math.min(Math.max((at - start) / Math.max(end - start, 1), 0), 1);
@@ -67,10 +67,10 @@ export function PlayerDock({ state, send, passes, text, blocked }: Props) {
             <div key={name} className={pass === current ? 'seg on' : 'seg'}>
               <button
                 type="button"
-                aria-label={text.goToPass(name)}
+                aria-label={label === name ? text.goToPass(name) : `${text.goToPass(name)} (${label})`}
                 onClick={() => send({ type: 'seek', at: start })}
               >
-                {name}
+                {label}
               </button>
               <i>
                 <u style={{ transform: `scaleX(${done})` }} />

@@ -37,7 +37,7 @@ Outros algoritmos (só a estrutura para recebê-los), números negativos, contas
 - CA8 (R9, R10) Dado um idioma e um tema escolhidos, quando recarrego, então continuam.
 - CA9 (R11) Dado 320, 390, 768 e 1440px, quando ordeno 12 números de 6 dígitos, então nada é cortado.
 - CA10 (R12) Dado o player, quando um teste registra um algoritmo falso, então ele é reproduzido sem alterar o player.
-- CA11 (R14) Dado um push, então lint, tipos, testes, build e testes de navegador rodam no CI.
+- CA11 (R14) Dado um pull request ou um push na main, então lint, tipos, testes, build e testes de navegador rodam no CI.
 
 ## Casos de borda
 Zeros e todos iguais (nenhuma ou uma passada); repetidos (estabilidade); número mais curto que a casa atual (dígito 0, mostrado); já ordenado; separadores variados (vírgula, espaço, ponto e vírgula); `prefers-reduced-motion` (sem voos, o estado muda direto); editar a entrada durante a reprodução (volta ao início).

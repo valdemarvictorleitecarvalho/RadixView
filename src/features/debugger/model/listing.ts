@@ -22,9 +22,12 @@ export const isRunning = ([, key]: Line, keys: readonly string[]) => key !== und
 export function around(lines: readonly Line[], keys: readonly string[]) {
   const last = lines.findLastIndex((line) => isRunning(line, keys));
   const start = Math.min(Math.max(last - 1, 0), lines.length - 3);
-  return lines.slice(start, start + 3).map((line, offset) => ({
+  const shown = lines.slice(start, start + 3);
+  // The indentation that all of them share says nothing here and takes room.
+  const indent = Math.min(...shown.map(([code]) => code.length - code.trimStart().length));
+  return shown.map((line, offset) => ({
     number: start + offset + 1,
-    code: line[0],
+    code: line[0].slice(indent),
     running: start + offset === last,
   }));
 }

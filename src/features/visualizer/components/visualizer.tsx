@@ -14,7 +14,7 @@ import { Icon } from '@/shared/ui/icon';
 import type { Algorithm, VisualizerText } from '../model/algorithm';
 import { byLine, sameMoment } from '../model/by-line';
 import { type ParseError, parseValues } from '../model/parse';
-import type { Trace } from '../model/types';
+import type { Step, Trace } from '../model/types';
 import './visualizer.css';
 
 /** A ready list of numbers, to try a case without typing it. */
@@ -101,8 +101,13 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
 
   const answer = (guess: number) => {
     if (!asked) return;
-    setFeedback({ trace, at: at + 1, text: algorithm.challenge.feedback(asked, values, guess) });
-    send({ type: 'answer' });
+    // By line, the number only moves on the last line of its move.
+    let to = at + 1;
+    const sameMove = (step?: Step) =>
+      step?.hot === asked.hot && step !== undefined && algorithm.challenge.asks(step);
+    while (sameMove(trace.steps[to + 1])) to += 1;
+    setFeedback({ trace, at: to, text: algorithm.challenge.feedback(asked, values, guess) });
+    send({ type: 'answer', to });
   };
 
   useEffect(() => {
@@ -195,9 +200,22 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
         </p>
       )}
       <div className="intro">
-        <p className="say" aria-live={state.playing ? 'off' : 'polite'}>
-          {algorithm.narrate(step, values)}
-        </p>
+        <div className="told">
+          <p className="say" aria-live={state.playing ? 'off' : 'polite'}>
+            {algorithm.narrate(step, values)}
+          </p>
+          <dl className="now">
+            {algorithm
+              .variables(step, values)
+              .filter((variable) => variable.beside)
+              .map(({ name, value }) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+          </dl>
+        </div>
         <Peek lines={algorithm.listings[language]} running={step.lines} label={text.code.peek} />
       </div>
       {challenging && (

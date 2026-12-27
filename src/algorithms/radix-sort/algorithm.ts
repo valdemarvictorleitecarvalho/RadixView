@@ -5,16 +5,17 @@ import { bucketListings } from './listings/buckets';
 import { countingListings } from './listings/counting';
 import { passCount } from './model/digits';
 import { narrate } from './model/narrate';
+import { passNames } from './model/pass-names';
 import { traceBuckets } from './model/trace-buckets';
 import { traceCounting } from './model/trace-counting';
 import type { RadixMessages } from './text/messages';
 
 /** The variables of the code at a step. A dash is a variable that is not set yet. */
 const variablesOf = (text: RadixMessages, step: Step, values: readonly number[]) => [
-  { name: text.variables.max, value: Math.max(...values) },
-  { name: text.variables.exp, value: step.exp || '–' },
+  { name: text.variables.max, beside: true, value: Math.max(...values) },
+  { name: text.variables.exp, beside: true, value: step.exp || '–' },
   { name: 'n', value: step.hot === undefined ? '–' : (values[step.hot] as number) },
-  { name: text.variables.digit, value: step.digit ?? '–' },
+  { name: text.variables.digit, beside: true, value: step.digit ?? '–' },
 ];
 
 /** Asks where a value goes before the step of the given kind shows it. */
@@ -34,7 +35,7 @@ const challengeOf = (text: RadixMessages, kind: 'push' | 'count'): Challenge => 
 export const radixBuckets = (text: RadixMessages): Algorithm => ({
   trace: traceBuckets,
   narrate: (step, values) => narrate(text, step, values, passCount(values)),
-  passNames: (passes) => text.places.slice(0, passes),
+  passNames: (passes) => passNames(text.places, passes),
   Stage: BucketStage,
   challenge: challengeOf(text, 'push'),
   listings: bucketListings,

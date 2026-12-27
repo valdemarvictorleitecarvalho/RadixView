@@ -17,7 +17,7 @@ const reading: Algorithm = {
     })),
   }),
   narrate: (step, values) => `reading ${values[step.hot ?? 0]}`,
-  passNames: () => ['only pass'],
+  passNames: () => [{ name: 'only pass', label: 'only pass' }],
   Stage: ({ step }) => <p>stage at {step.hot}</p>,
   listings: { java: [['a'], ['b'], ['c']], javascript: [['a'], ['b'], ['c']], python: [['a'], ['b'], ['c']] },
   variables: () => [],

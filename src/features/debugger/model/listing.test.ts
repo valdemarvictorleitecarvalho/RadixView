@@ -17,3 +17,8 @@ describe('around', () => {
     expect(around(lines, []).map((line) => line.number)).toEqual([1, 2, 3]);
   });
 });
+
+it('drops the indentation that the three lines share', () => {
+  const nested: Line[] = [['    for'], ['      digit', 'x'], ['    }']];
+  expect(around(nested, ['x']).map((line) => line.code)).toEqual(['for', '  digit', '}']);
+});
