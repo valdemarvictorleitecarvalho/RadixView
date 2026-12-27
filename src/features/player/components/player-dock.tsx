@@ -67,7 +67,8 @@ export function PlayerDock({ state, send, passes, text, blocked }: Props) {
             <div key={name} className={pass === current ? 'seg on' : 'seg'}>
               <button
                 type="button"
-                aria-label={label === name ? text.goToPass(name) : `${text.goToPass(name)} (${label})`}
+                // The name starts with what is on screen, so that a voice command for it finds the button.
+                aria-label={label === name ? text.goToPass(name) : `${label}, ${text.goToPass(name)}`}
                 onClick={() => send({ type: 'seek', at: start })}
               >
                 {label}

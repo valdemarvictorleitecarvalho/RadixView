@@ -53,3 +53,17 @@ test('the page loads without errors, under the security policy of the host', asy
   await page.getByRole('slider').fill('8');
   expect(errors).toEqual([]);
 });
+
+// Six digits shorten the names in the timeline to the value of `exp`, which the other checks never show.
+for (const address of ['/', '/pt-br/', '/es/']) {
+  test(`${address} has no accessibility violation with the passes of six digits`, async ({ page }) => {
+    await page.goto(address);
+    await expect(page.locator('.chip')).not.toHaveCount(0);
+    await page.getByRole('textbox').fill('918273, 4, 556000, 99');
+    await page.getByRole('textbox').press('Enter');
+    await expect(page.locator('.seg')).toHaveCount(6);
+    await page.getByRole('slider').fill('0');
+    await settled(page);
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  });
+}
