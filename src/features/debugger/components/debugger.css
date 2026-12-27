@@ -1,0 +1,152 @@
+.peek {
+  flex: 0 1 400px;
+  min-width: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 24px;
+  background: var(--soft);
+  font: 13px / 1 var(--mono);
+}
+
+.ln {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--mute);
+}
+
+.ln span {
+  flex: 0 0 18px;
+  text-align: right;
+  font-size: 11px;
+}
+
+.ln code {
+  min-width: 0;
+  font: inherit;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ln.on {
+  background: var(--sand);
+  color: var(--on-sand);
+  font-weight: 700;
+}
+
+.peek .ln {
+  min-height: 26px;
+}
+
+.peek .ln.on {
+  border-radius: 16px;
+  padding-block: 4px;
+}
+
+.peek .ln.on code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.code-panel h2 {
+  margin-bottom: 24px;
+}
+
+.reveal {
+  display: none;
+}
+
+.code {
+  margin-top: 16px;
+  padding: 12px 6px;
+  border-radius: 24px;
+  background: var(--soft);
+  font: 13px / 1 var(--mono);
+  overflow-x: auto;
+}
+
+.code .ln {
+  min-width: max-content;
+  color: var(--ink);
+}
+
+.code .ln.on {
+  color: var(--on-sand);
+}
+
+.vars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.vars div {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--soft);
+}
+
+.vars dt {
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.vars dd {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.languages .track {
+  width: 100%;
+  max-width: 380px;
+}
+
+.rhythm {
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .peek {
+    padding: 6px;
+    border-radius: 20px;
+  }
+
+  .peek .ln {
+    border-radius: 16px;
+    padding: 6px 12px;
+  }
+
+  /* Alone on screen, the running line needs no indentation, which would only push it under its number. */
+  .peek .ln.on code {
+    white-space: normal;
+  }
+
+  .peek .ln:not(.on) {
+    display: none;
+  }
+
+  .reveal {
+    display: inline-flex;
+  }
+
+  .code-body {
+    margin-top: 16px;
+  }
+
+  .code-panel:not(.open) .code-body {
+    display: none;
+  }
+}

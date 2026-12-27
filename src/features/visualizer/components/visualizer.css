@@ -1,0 +1,310 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: center;
+  margin-top: 64px;
+}
+
+.query {
+  flex: 1 1 360px;
+  max-width: 640px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--soft);
+}
+
+.query:focus-within {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+.query input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-weight: 600;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dice {
+  flex: 0 0 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+@media (hover: hover) {
+  .dice:hover {
+    background: var(--empty);
+  }
+}
+
+.sort {
+  flex: 0 0 auto;
+  height: 48px;
+  padding: 0 clamp(16px, 3vw, 32px);
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--on-sand);
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.error {
+  margin-top: 8px;
+  color: var(--error);
+  font-weight: 600;
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 64px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+}
+
+.told {
+  flex: 1 1 380px;
+  min-width: 0;
+  /* Room for the longest sentence, so that nothing below moves from one step to the next. */
+  min-height: 140px;
+}
+
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 8px;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.now div {
+  display: flex;
+  gap: 6px;
+}
+
+.now dd {
+  color: var(--ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.say {
+  font-size: clamp(24px, 2.7vw, 34px);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  min-height: 2.24em;
+  text-wrap: balance;
+}
+
+.challenge-toggle[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.challenge {
+  margin-top: 24px;
+}
+
+.challenge p {
+  font-weight: 600;
+  min-height: 1.5em;
+}
+
+@media (max-width: 759px) {
+  .challenge p {
+    min-height: 3em;
+  }
+}
+
+.challenge .question {
+  font-weight: 700;
+}
+
+.challenge fieldset {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 640px;
+  min-width: 0;
+  margin-top: 8px;
+  border: 0;
+}
+
+.challenge button {
+  height: 48px;
+  border-radius: 999px;
+  background: var(--soft);
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.challenge button:not([aria-disabled="true"]):hover {
+  background: var(--sand);
+  color: var(--on-sand);
+}
+
+.challenge button[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.stage-area {
+  margin-top: 24px;
+}
+
+.below {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px;
+  padding-top: 112px;
+  padding-bottom: 80px;
+}
+
+.below > * {
+  flex: 1 1 440px;
+  min-width: 0;
+}
+
+.below h2 {
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@media (min-width: 760px) {
+  .peek {
+    flex: 0 0 min(400px, 44%);
+  }
+
+  .intro {
+    flex-wrap: nowrap;
+    gap: 32px;
+  }
+
+  .told {
+    flex: 1 1 0;
+  }
+
+  .peek {
+    min-height: 182px;
+  }
+}
+
+/* A wider block keeps the running line to two lines, which leaves the player on the first screen of a laptop. */
+@media (min-width: 1024px) {
+  .told {
+    min-height: 124px;
+  }
+
+  .peek {
+    flex-basis: 440px;
+    min-height: 124px;
+  }
+}
+
+/* On a phone the stage comes right after the narration and the player, so both are on the first screen. */
+@media (max-width: 600px) {
+  .visualizer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* A flex item is as wide as its longest line of code unless told it may shrink. */
+  .visualizer > * {
+    min-width: 0;
+  }
+
+  .controls {
+    margin-top: 40px;
+    gap: 12px 8px;
+  }
+
+  .query {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    border-radius: 28px;
+  }
+
+  .query input {
+    flex: 1 1 100%;
+    padding: 0 8px;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .sort {
+    flex: 1;
+  }
+
+  .peek {
+    min-height: 84px;
+  }
+
+  .visualizer .dock {
+    order: 1;
+    margin-top: 24px;
+  }
+
+  .challenge {
+    order: 1;
+  }
+
+  .challenge fieldset {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .stage-area {
+    order: 2;
+  }
+
+  .below {
+    order: 3;
+    flex-direction: column;
+    /* A wrapping column is as wide as its widest item, here the longest line of code. */
+    flex-wrap: nowrap;
+    gap: 48px;
+    padding-top: 64px;
+  }
+
+  .below > * {
+    flex: none;
+  }
+}
+
+/* The narrowest phones wrap both the sentence and the code once more. */
+@media (max-width: 359px) {
+  .told {
+    min-height: 168px;
+  }
+
+  .peek {
+    min-height: 104px;
+  }
+}
+
+/* Where the reserved room is much taller than the usual code, a filled block would look half empty. */
+@media (max-width: 1023px) {
+  .intro .peek {
+    align-content: start;
+    padding-inline: 0;
+    background: none;
+  }
+}

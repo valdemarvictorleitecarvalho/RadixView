@@ -1,0 +1,60 @@
+@import "../shared/design/base.css";
+
+.bar,
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bar {
+  padding-block: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.flag {
+  width: 22px;
+  border-radius: 3px;
+}
+
+.foot {
+  padding-block: 24px 40px;
+  border-top: 1px solid var(--empty);
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.foot .soft {
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .lang .drop-button span {
+    display: none;
+  }
+}
+
+/* On the narrowest phones the tools wrap under the brand, on the left. */
+@media (max-width: 360px) {
+  .drop.lang .drop-panel {
+    right: auto;
+    left: 0;
+  }
+}

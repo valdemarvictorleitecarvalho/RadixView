@@ -1,0 +1,46 @@
+import type { Listings } from '@/features/debugger';
+
+/** Radix sort with buckets. Each listing runs as it is shown: a test executes the three of them. */
+export const bucketListings: Listings = {
+  java: [
+    ['static int[] radixSort(int[] a) {'],
+    ['  int max = Arrays.stream(a).max().getAsInt();'],
+    ['  for (int exp = 1; max / exp > 0; exp *= 10) {', 'pass'],
+    ['    List<List<Integer>> buckets = new ArrayList<>();', 'buckets'],
+    ['    for (int d = 0; d < 10; d++) buckets.add(new ArrayList<>());', 'buckets'],
+    ['    for (int n : a) {'],
+    ['      int digit = (n / exp) % 10;', 'digit'],
+    ['      buckets.get(digit).add(n);', 'push'],
+    ['    }'],
+    ['    a = buckets.stream().flatMap(List::stream).mapToInt(n -> n).toArray();', 'collect'],
+    ['  }'],
+    ['  return a;', 'done'],
+    ['}'],
+  ],
+  javascript: [
+    ['function radixSort(a) {'],
+    ['  const max = Math.max(...a);'],
+    ['  for (let exp = 1; Math.floor(max / exp) > 0; exp *= 10) {', 'pass'],
+    ['    const buckets = Array.from({ length: 10 }, () => []);', 'buckets'],
+    ['    for (const n of a) {'],
+    ['      const digit = Math.floor(n / exp) % 10;', 'digit'],
+    ['      buckets[digit].push(n);', 'push'],
+    ['    }'],
+    ['    a = buckets.flat();', 'collect'],
+    ['  }'],
+    ['  return a;', 'done'],
+    ['}'],
+  ],
+  python: [
+    ['def radix_sort(a):'],
+    ['    exp = 1'],
+    ['    while max(a) // exp > 0:', 'pass'],
+    ['        buckets = [[] for _ in range(10)]', 'buckets'],
+    ['        for n in a:'],
+    ['            digit = (n // exp) % 10', 'digit'],
+    ['            buckets[digit].append(n)', 'push'],
+    ['        a = [n for bucket in buckets for n in bucket]', 'collect'],
+    ['        exp *= 10'],
+    ['    return a', 'done'],
+  ],
+};
