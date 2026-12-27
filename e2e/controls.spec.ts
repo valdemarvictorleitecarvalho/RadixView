@@ -94,3 +94,14 @@ test('the theme changes at once, with no colour left behind halfway', async ({ p
   });
   expect(running).toBe(0);
 });
+
+// A list that scrolls moves under the pointer while the menu is still opening, and the click is lost.
+test('bringing an entry into view never scrolls the menu', async ({ page }) => {
+  await examples(page).click();
+  const scrolled = await page.locator('.examples ul').evaluate((list: HTMLUListElement) => {
+    list.style.height = '100px';
+    list.lastElementChild?.scrollIntoView({ block: 'nearest' });
+    return list.scrollTop;
+  });
+  expect(scrolled).toBe(0);
+});

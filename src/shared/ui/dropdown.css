@@ -79,7 +79,8 @@
 .drop-fold ul {
   position: relative;
   min-height: 0;
-  overflow: hidden;
+  /* `clip`, not `hidden`: a hidden overflow can still be scrolled, and the entries would move under the pointer. */
+  overflow: clip;
   margin: 0 6px;
 }
 
