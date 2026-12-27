@@ -46,6 +46,7 @@
 }
 
 .seg {
+  animation: segment 360ms var(--out) backwards;
   flex: 1;
   min-width: 0;
   font-size: 12px;
@@ -113,5 +114,12 @@
   .line {
     order: 5;
     flex-basis: 100%;
+  }
+}
+
+/* A new list may have more or fewer passes: the segments that arrive fade in. */
+@keyframes segment {
+  from {
+    opacity: 0;
   }
 }

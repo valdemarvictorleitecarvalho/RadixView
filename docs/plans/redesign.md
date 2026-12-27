@@ -67,3 +67,4 @@ Depois de tudo: README, em uma sessão à parte.
 - Depois do spec-review: com mais de 3 passadas a linha do tempo mostra o valor de `exp` (1, 10, 100, 1k…); `maior`, `exp` e `dígito` aparecem junto da narração; CA11 passou a dizer "pull request ou push na main".
 - Ajuste pedido depois do PR: os `select` nativos viraram um menu que é a extensão do botão, e os grupos de opção usam um seletor com marcador deslizante (`shared/ui/{dropdown,segmented}`).
 - A geometria do visualizador não depende da lista nem do modo: o palco reserva a altura do exemplo Clássico, o array usa passo fixo e a frase e a linha em execução têm altura reservada. O palco só cresce com mais de 6 números no mesmo balde ou, no celular, com mais de 8 números.
+- Ao trocar a lista, o palco não é recriado: só os números entram de novo, e a área do palco desliza até a nova altura (`shared/ui/glide`).

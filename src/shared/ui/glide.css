@@ -1,0 +1,6 @@
+.glide {
+  transition: height 420ms var(--in-out);
+  /* What does not fit yet stays out of the way of what comes below, with room for the shadows. */
+  overflow: clip;
+  overflow-clip-margin: 24px;
+}

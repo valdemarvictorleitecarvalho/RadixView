@@ -12,6 +12,7 @@
   left: 0;
   top: 0;
   border-bottom: 3px solid var(--empty);
+  transition: transform 420ms var(--in-out);
 }
 
 .slot span {
@@ -28,7 +29,9 @@
 .bin {
   position: absolute;
   border-top: 4px solid var(--empty);
-  transition: border-color 160ms;
+  transition:
+    border-color 160ms,
+    top 420ms var(--in-out);
 }
 
 .bin.on {
@@ -93,6 +96,14 @@
   font-variant-numeric: tabular-nums;
   border-radius: 999px;
   transition: background-color 160ms;
+  animation: appear 360ms var(--out) backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
 }
 
 .dg {

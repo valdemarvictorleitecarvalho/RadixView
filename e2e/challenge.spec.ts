@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { settled } from './settled';
 
 test.use({ locale: 'pt-BR' });
 
@@ -16,6 +17,7 @@ test('the number waits for the answer, and a wrong one is explained', async ({ p
   await expect(page.getByRole('button', { name: 'Próximo passo' })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Tocar' })).toBeDisabled();
   await expect(page.locator(chip)).toHaveAttribute('data-zone', 'array');
+  await settled(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
   await page.locator('.challenge').getByRole('button', { name: '5', exact: true }).click();

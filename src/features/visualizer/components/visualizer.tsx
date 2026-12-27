@@ -11,6 +11,7 @@ import { CODE_LANGUAGES, type CodeLanguage, CodePanel, Peek } from '@/features/d
 import { OWN_KEYS, PlayerDock, type PlayerText, usePlayer } from '@/features/player';
 import { readPreference, savePreference } from '@/shared/lib/storage';
 import { Dropdown } from '@/shared/ui/dropdown';
+import { Glide } from '@/shared/ui/glide';
 import { Icon } from '@/shared/ui/icon';
 import type { Algorithm, VisualizerText } from '../model/algorithm';
 import { byLine, sameMoment } from '../model/by-line';
@@ -64,9 +65,12 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
   const playNext = useRef(false);
 
   const resumeAt = useRef(0);
+  /** The trace that the player has been told about. */
+  const [loaded, setLoaded] = useState(trace);
 
   useEffect(() => {
     send({ type: 'load', length: trace.steps.length, starts, play: playNext.current, at: resumeAt.current });
+    setLoaded(trace);
     playNext.current = false;
     resumeAt.current = 0;
   }, [trace, starts, send]);
@@ -93,8 +97,8 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
     setLanguage(next);
   };
 
-  // For one render after a new sort, the player still points into the old one.
-  const at = Math.min(state.at, trace.steps.length - 1);
+  // For one render after a new sort, the player still points into the old one, so its step is not taken from it.
+  const at = loaded === trace ? Math.min(state.at, trace.steps.length - 1) : resumeAt.current;
   const step = trace.steps[at] as (typeof trace.steps)[number];
   const { Stage } = algorithm;
 
@@ -241,9 +245,9 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
           </fieldset>
         </div>
       )}
-      <div className="stage-area">
-        <Stage key={values.join()} values={values} trace={trace} step={step} />
-      </div>
+      <Glide className="stage-area">
+        <Stage values={values} trace={trace} step={step} />
+      </Glide>
       <PlayerDock
         blocked={asked !== undefined}
         state={{ ...state, at, starts }}

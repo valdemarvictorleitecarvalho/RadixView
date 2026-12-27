@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { settled } from './settled';
 
 for (const [address, locale, title] of [
   ['/', 'en', "Mona Lisa's smile"],
@@ -24,5 +25,6 @@ test('the demonstrations answer', async ({ page }) => {
   await expect(page.getByText('Resultado: 11, 12, 21, 22')).toBeVisible();
   await page.getByRole('button', { name: 'Dezenas, sem estabilidade' }).click();
   await expect(page.getByText('Resultado: 12, 11, 22, 21')).toBeVisible();
+  await settled(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });

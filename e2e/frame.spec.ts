@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { settled } from './settled';
 
 for (const [address, lang] of [
   ['/', 'en'],
@@ -12,8 +13,10 @@ for (const [address, lang] of [
     await page.addInitScript((locale) => localStorage.setItem('locale', locale), lang.toLowerCase());
     await page.goto(address);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await settled(page);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await page.getByRole('button', { name: /theme|tema/ }).click();
+    await settled(page);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });
 }

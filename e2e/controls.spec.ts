@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
+import { settled } from './settled';
 
 test.use({ locale: 'pt-BR' });
 
@@ -31,8 +32,7 @@ test('the menu grows out of its button, and marks what was chosen', async ({ pag
     expect(panel.width).toBeGreaterThanOrEqual(button.width - 1);
     expect(panel.height).toBeGreaterThan(button.height * 3);
   }).toPass();
-  // Contrast is measured once the entries have finished fading in.
-  await page.waitForFunction(() => document.getAnimations().length === 0);
+  await settled(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
   await page.getByRole('button', { name: 'Seis dígitos' }).click();
@@ -90,7 +90,8 @@ test('the theme changes at once, with no colour left behind halfway', async ({ p
   const running = await page.getByRole('button', { name: /tema/ }).evaluate((toggle: HTMLButtonElement) => {
     toggle.click();
     getComputedStyle(document.body).getPropertyValue('color');
-    return document.getAnimations().length;
+    // Only the transitions: the numbers of the stage may still be entering.
+    return document.getAnimations().filter((animation) => animation instanceof CSSTransition).length;
   });
   expect(running).toBe(0);
 });

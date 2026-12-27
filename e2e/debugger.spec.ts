@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
+import { settled } from './settled';
 
 test.use({ locale: 'pt-BR' });
 
@@ -46,6 +47,7 @@ test('by line, the number only moves on the line that moves it', async ({ page }
 
 test('the code has no accessibility violation', async ({ page }) => {
   await page.getByRole('slider').fill('1');
+  await settled(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 

@@ -52,8 +52,9 @@ export function CountingStage({ values, step }: StageProps) {
           })}
           {values.map((n, id) => (
             <Chip
-              // biome-ignore lint/suspicious/noArrayIndexKey: a value is known by its position in the input
-              key={id}
+              // A new list brings new numbers, which appear in place instead of flying from the old ones.
+              // biome-ignore lint/suspicious/noArrayIndexKey: a value is known by its list and its position in it
+              key={`${values.join()}/${id}`}
               id={id}
               n={n}
               width={digits}

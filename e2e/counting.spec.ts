@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { settled } from './settled';
 
 test.use({ locale: 'pt-BR' });
 
@@ -27,6 +28,7 @@ test('counts, adds up and places, and ends sorted', async ({ page }) => {
 test('has no accessibility violation and does not widen a small screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.getByRole('slider').fill('20');
+  await settled(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

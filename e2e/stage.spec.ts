@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
+import { settled } from './settled';
 
 test.use({ locale: 'pt-BR' });
 
@@ -101,6 +102,7 @@ for (const [width, mode] of [320, 390, 768, 1440].flatMap(
 test('the stage has no accessibility violation in the middle of a sort', async ({ page }) => {
   await open(page);
   await page.getByRole('slider', { name: 'Linha do tempo' }).fill('6');
+  await settled(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
