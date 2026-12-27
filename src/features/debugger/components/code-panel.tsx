@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Segmented } from '@/shared/ui/segmented';
 import {
   CODE_LANGUAGE_NAMES,
   CODE_LANGUAGES,
@@ -60,20 +61,13 @@ export function CodePanel({
         {open ? text.hide : text.show}
       </button>
       <div className="code-body">
-        <fieldset className="switch">
-          <legend className="sr">{text.language}</legend>
-          <i style={{ transform: `translateX(${CODE_LANGUAGES.indexOf(language) * 100}%)` }} />
-          {CODE_LANGUAGES.map((option) => (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={option === language}
-              onClick={() => onLanguage(option)}
-            >
-              {CODE_LANGUAGE_NAMES[option]}
-            </button>
-          ))}
-        </fieldset>
+        <Segmented
+          className="light languages"
+          label={text.language}
+          options={CODE_LANGUAGES.map((option) => ({ value: option, name: CODE_LANGUAGE_NAMES[option] }))}
+          value={language}
+          onChange={onLanguage}
+        />
         {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the code scrolls sideways, and the keyboard must reach it */}
         <section className="code" data-own-keys tabIndex={0} aria-label={CODE_LANGUAGE_NAMES[language]}>
           {listings[language].map((line, index) => (
@@ -96,20 +90,17 @@ export function CodePanel({
             </div>
           ))}
         </dl>
-        <fieldset className="rhythm">
-          <legend>{text.rhythm}</legend>
-          {[false, true].map((fine) => (
-            <button
-              key={String(fine)}
-              type="button"
-              className="soft"
-              aria-pressed={fine === byLine}
-              onClick={() => onByLine(fine)}
-            >
-              {fine ? text.byLine : text.byNumber}
-            </button>
-          ))}
-        </fieldset>
+        <Segmented
+          className="rhythm"
+          labelled
+          label={text.rhythm}
+          options={[
+            { value: 'number', name: text.byNumber },
+            { value: 'line', name: text.byLine },
+          ]}
+          value={byLine ? 'line' : 'number'}
+          onChange={(rhythm) => onByLine(rhythm === 'line')}
+        />
       </div>
     </section>
   );

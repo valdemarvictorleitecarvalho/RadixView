@@ -1,0 +1,141 @@
+.drop {
+  --row: 44px;
+  position: relative;
+  display: inline-block;
+}
+
+.drop.open {
+  z-index: 30;
+}
+
+.drop .drop-button {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.drop.open .drop-button {
+  background: transparent;
+}
+
+.drop-button .icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 260ms var(--out);
+}
+
+.drop.open .drop-button .icon {
+  transform: rotate(180deg);
+}
+
+/* The same colour and corners as the button, behind it: closed it cannot be told apart, open it is its extension. */
+.drop-panel {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding-top: 44px;
+  border-radius: 22px;
+  background: var(--soft);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    width 260ms var(--out),
+    box-shadow 260ms var(--out),
+    opacity 0ms 260ms,
+    visibility 0ms 260ms;
+}
+
+.drop.start .drop-panel {
+  left: 0;
+}
+
+.drop.end .drop-panel {
+  right: 0;
+}
+
+.drop.open .drop-panel {
+  width: max(100%, 184px);
+  box-shadow:
+    0 20px 48px rgb(0 30 20 / 20%),
+    0 0 0 1px var(--empty);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    width 260ms var(--out),
+    box-shadow 260ms var(--out);
+}
+
+.drop-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms var(--out);
+}
+
+.drop.open .drop-fold {
+  grid-template-rows: 1fr;
+}
+
+.drop-fold ul {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  margin: 0 6px;
+}
+
+.drop.open ul {
+  margin-block: 2px 6px;
+}
+
+.drop-fold li:not(.mark) {
+  position: relative;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 180ms ease,
+    transform 260ms var(--out);
+}
+
+.drop.open li:not(.mark) {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i) * 35ms + 40ms);
+}
+
+.drop-fold li > * {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: var(--row);
+  padding: 0 12px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.drop-fold li > [aria-current] {
+  font-weight: 800;
+}
+
+.drop-fold .mark {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--row);
+  border-radius: 14px;
+  background: var(--sand);
+  transform: translateY(calc(var(--at) * var(--row)));
+  transition:
+    transform 240ms var(--out),
+    opacity 160ms ease;
+}
+
+.drop-fold li.aimed > * {
+  color: var(--on-sand);
+}
+
+.drop-fold .mark.none {
+  opacity: 0;
+}

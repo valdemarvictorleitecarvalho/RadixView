@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import type { Locale } from '@/config/locales';
 import { type Example, Visualizer } from '@/features/visualizer';
+import { Segmented } from '@/shared/ui/segmented';
 import { radixBuckets, radixCounting } from './algorithm';
 import { Lesson } from './components/lesson';
 import { lessonFor, radixMessages } from './text';
-import './components/modes.css';
 
 /** The page of the radix sort: the visualizer and, below it, the lesson. */
 export function RadixPage({ locale }: Readonly<{ locale: Locale }>) {
@@ -29,19 +29,16 @@ export function RadixPage({ locale }: Readonly<{ locale: Locale }>) {
         playerText={text.player}
         examples={examples}
         controls={
-          <fieldset className="modes">
-            <legend className="sr">{text.modes.label}</legend>
-            {[false, true].map((option) => (
-              <button
-                key={String(option)}
-                type="button"
-                aria-pressed={option === counting}
-                onClick={() => setCounting(option)}
-              >
-                {option ? text.modes.counting : text.modes.buckets}
-              </button>
-            ))}
-          </fieldset>
+          <Segmented
+            className="modes"
+            label={text.modes.label}
+            options={[
+              { value: 'buckets', name: text.modes.buckets },
+              { value: 'counting', name: text.modes.counting },
+            ]}
+            value={counting ? 'counting' : 'buckets'}
+            onChange={(mode) => setCounting(mode === 'counting')}
+          />
         }
         lesson={<Lesson text={lessonFor(locale)} places={text.places} />}
       />

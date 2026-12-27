@@ -1,0 +1,69 @@
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  border: 0;
+}
+
+.segmented legend:not(.sr) {
+  float: left;
+  margin-right: 4px;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--soft);
+}
+
+.thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--of));
+  border-radius: 999px;
+  background: var(--ink);
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform 320ms var(--out);
+}
+
+.track button {
+  position: relative;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  color: var(--mute);
+  transition:
+    color 220ms ease,
+    transform 160ms var(--out);
+}
+
+.track button[aria-pressed="true"] {
+  color: var(--bg);
+}
+
+/* A lighter thumb, for a choice of secondary weight. */
+.segmented.light .thumb {
+  background: var(--bg);
+  box-shadow: 0 2px 8px rgb(0 40 28 / 18%);
+}
+
+.segmented.light button {
+  font-size: 14px;
+}
+
+.segmented.light button[aria-pressed="true"] {
+  color: var(--ink);
+}

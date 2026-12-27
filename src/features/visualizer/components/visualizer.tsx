@@ -10,6 +10,7 @@ import {
 import { CODE_LANGUAGES, type CodeLanguage, CodePanel, Peek } from '@/features/debugger';
 import { OWN_KEYS, PlayerDock, type PlayerText, usePlayer } from '@/features/player';
 import { readPreference, savePreference } from '@/shared/lib/storage';
+import { Dropdown } from '@/shared/ui/dropdown';
 import { Icon } from '@/shared/ui/icon';
 import type { Algorithm, VisualizerText } from '../model/algorithm';
 import { byLine, sameMoment } from '../model/by-line';
@@ -163,24 +164,27 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
             {text.sort}
           </button>
         </form>
-        <select
-          className="soft examples"
-          aria-label={text.examples}
-          value=""
-          onChange={(event) => {
-            const example = examples[Number(event.target.value)];
-            if (example) load(example.values);
-          }}
+        <Dropdown
+          className="examples"
+          items={examples.map((example) => ({
+            key: example.name,
+            current: example.values.join() === values.join(),
+            render: ({ onClick, ...props }) => (
+              <button
+                {...props}
+                type="button"
+                onClick={() => {
+                  onClick();
+                  load(example.values);
+                }}
+              >
+                {example.name}
+              </button>
+            ),
+          }))}
         >
-          <option value="" disabled>
-            {text.examples}
-          </option>
-          {examples.map((example, index) => (
-            <option key={example.name} value={index}>
-              {example.name}
-            </option>
-          ))}
-        </select>
+          {text.examples}
+        </Dropdown>
         <button
           type="button"
           className="soft challenge-toggle"

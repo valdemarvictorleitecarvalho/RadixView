@@ -60,46 +60,6 @@
   display: none;
 }
 
-.switch {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 380px;
-  padding: 4px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--soft);
-}
-
-.switch i {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  width: calc((100% - 8px) / 3);
-  border-radius: 999px;
-  background: var(--bg);
-  box-shadow: 0 2px 8px rgb(0 40 28 / 18%);
-  transition: transform 220ms var(--out);
-}
-
-.switch button {
-  position: relative;
-  min-height: 40px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--mute);
-}
-
-.switch button[aria-pressed="true"] {
-  color: var(--ink);
-}
-
-.code-body fieldset {
-  min-width: 0;
-}
-
 .code {
   margin-top: 16px;
   padding: 12px 6px;
@@ -144,25 +104,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+.languages .track {
+  width: 100%;
+  max-width: 380px;
+}
+
 .rhythm {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
   margin-top: 24px;
-  border: 0;
-}
-
-.rhythm legend {
-  float: left;
-  margin-right: 4px;
-  color: var(--mute);
-  font-size: 14px;
-}
-
-.rhythm button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--bg);
 }
 
 @media (max-width: 600px) {

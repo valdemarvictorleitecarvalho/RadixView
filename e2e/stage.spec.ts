@@ -148,6 +148,7 @@ test('the pass names jump to their pass, and the timeline keeps the shortcuts', 
 
 test('an example is chosen from the list', async ({ page }) => {
   await open(page);
-  await page.getByRole('combobox', { name: 'Exemplos prontos' }).selectOption({ label: 'Seis dígitos' });
+  await page.getByRole('button', { name: 'Exemplos prontos' }).click();
+  await page.getByRole('button', { name: 'Seis dígitos' }).click();
   await expect(page.locator('.chip[data-n="918273"]')).toBeAttached();
 });

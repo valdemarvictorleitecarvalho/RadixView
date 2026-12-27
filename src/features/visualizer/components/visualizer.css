@@ -61,11 +61,6 @@
   font-size: 17px;
 }
 
-.examples {
-  border: 0;
-  cursor: pointer;
-}
-
 .error {
   margin-top: 8px;
   color: var(--error);

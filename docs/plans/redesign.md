@@ -65,3 +65,4 @@ Depois de tudo: README, em uma sessão à parte.
 - Os exemplos prontos viraram um seletor, para os controles caberem em uma linha e o player ficar na primeira tela.
 - O avanço por passada na tela é o nome de cada passada na linha do tempo (Shift+setas no teclado).
 - Depois do spec-review: com mais de 3 passadas a linha do tempo mostra o valor de `exp` (1, 10, 100, 1k…); `maior`, `exp` e `dígito` aparecem junto da narração; CA11 passou a dizer "pull request ou push na main".
+- Ajuste pedido depois do PR: os `select` nativos viraram um menu que é a extensão do botão, e os grupos de opção usam um seletor com marcador deslizante (`shared/ui/{dropdown,segmented}`).

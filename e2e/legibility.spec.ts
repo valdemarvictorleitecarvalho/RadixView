@@ -17,7 +17,8 @@ const cut = (page: Page, selector: string) =>
 for (const width of [320, 390, 768, 1440]) {
   test(`no pass name is cut with six digits at ${width}px`, async ({ page }) => {
     await open(page, width);
-    await page.getByRole('combobox').selectOption({ label: 'Seis dígitos' });
+    await page.getByRole('button', { name: 'Exemplos prontos' }).click();
+    await page.getByRole('button', { name: 'Seis dígitos' }).click();
     await expect(page.locator('.seg')).toHaveCount(6);
     expect(await cut(page, '.seg button')).toEqual([]);
   });
