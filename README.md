@@ -53,4 +53,4 @@ This project utilizes the following tools and technologies:
 
    ```
 4. **Or you can access the website**:
-   https://valdemarvictorleitecarvalho.github.io/RadixView/
+   https://radix-view.vercel.app/

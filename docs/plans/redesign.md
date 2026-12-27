@@ -50,7 +50,7 @@ Todas as fatias são `delegado`, a pedido do autor. Cada uma termina com `pnpm c
       Cobre: R11 / CA9       Teste: `pnpm verify`
       Lighthouse mobile em /pt-br/ (local): 100 desempenho, 100 acessibilidade; LCP 0,9 s, CLS 0,001.
       Trilha: delegado
-- [ ] F12: Vercel no ar, depois desativar o GitHub Pages e apagar `gh-pages`
+- [x] F12: Vercel no ar, depois desativar o GitHub Pages e apagar `gh-pages`
       Cobre: R15             Teste: abrir o endereço novo; o antigo responde 404
       Trilha: delegado (a importação na Vercel é sua)
 
