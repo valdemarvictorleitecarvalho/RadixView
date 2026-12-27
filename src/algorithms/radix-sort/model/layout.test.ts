@@ -26,4 +26,24 @@ describe('layoutFor', () => {
     expect(phone.box(5).left).toBe(phone.box(0).left);
     expect(phone.box(5).top).toBeGreaterThan(phone.box(0).top);
   });
+
+  it.each([288, 358, 720, 1200])('has one geometry at %i pixels, whatever the list and the mode', (width) => {
+    const shape = (count: number, digits: number, deepest: number, mode: 'buckets' | 'counting') => {
+      const layout = layoutFor({ width, count, digits, deepest, mode });
+      const pitch = layout.slot('array', 1).x - layout.slot('array', 0).x;
+      return { height: layout.height, row: layout.chip.height, pitch, mode };
+    };
+    const classic = shape(8, 3, 6, 'buckets');
+    for (const [count, digits, deepest] of [
+      [8, 2, 3],
+      [7, 3, 4],
+      [8, 6, 2],
+    ] as const) {
+      expect(shape(count, digits, deepest, 'buckets')).toEqual(classic);
+      const counting = shape(count, digits, 1, 'counting');
+      // Two rows of counters share what the output takes, and may lose a pixel to rounding.
+      expect(Math.abs(counting.height - classic.height)).toBeLessThanOrEqual(1);
+      expect(counting.pitch).toBe(classic.pitch);
+    }
+  });
 });

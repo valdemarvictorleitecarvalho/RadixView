@@ -79,6 +79,8 @@
 .told {
   flex: 1 1 380px;
   min-width: 0;
+  /* Room for the longest sentence, so that nothing below moves from one step to the next. */
+  min-height: 140px;
 }
 
 .now {
@@ -122,6 +124,12 @@
 .challenge p {
   font-weight: 600;
   min-height: 1.5em;
+}
+
+@media (max-width: 759px) {
+  .challenge p {
+    min-height: 3em;
+  }
 }
 
 .challenge .question {
@@ -194,6 +202,22 @@
   .told {
     flex: 1 1 0;
   }
+
+  .peek {
+    min-height: 182px;
+  }
+}
+
+/* A wider block keeps the running line to two lines, which leaves the player on the first screen of a laptop. */
+@media (min-width: 1024px) {
+  .told {
+    min-height: 124px;
+  }
+
+  .peek {
+    flex-basis: 440px;
+    min-height: 124px;
+  }
 }
 
 /* On a phone the stage comes right after the narration and the player, so both are on the first screen. */
@@ -230,6 +254,10 @@
     flex: 1;
   }
 
+  .peek {
+    min-height: 84px;
+  }
+
   .visualizer .dock {
     order: 1;
     margin-top: 24px;
@@ -258,5 +286,25 @@
 
   .below > * {
     flex: none;
+  }
+}
+
+/* The narrowest phones wrap both the sentence and the code once more. */
+@media (max-width: 359px) {
+  .told {
+    min-height: 168px;
+  }
+
+  .peek {
+    min-height: 104px;
+  }
+}
+
+/* Where the reserved room is much taller than the usual code, a filled block would look half empty. */
+@media (max-width: 1023px) {
+  .intro .peek {
+    align-content: start;
+    padding-inline: 0;
+    background: none;
   }
 }
