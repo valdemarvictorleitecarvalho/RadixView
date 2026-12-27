@@ -31,6 +31,8 @@ test('the menu grows out of its button, and marks what was chosen', async ({ pag
     expect(panel.width).toBeGreaterThanOrEqual(button.width - 1);
     expect(panel.height).toBeGreaterThan(button.height * 3);
   }).toPass();
+  // Contrast is measured once the entries have finished fading in.
+  await page.waitForFunction(() => document.getAnimations().length === 0);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
   await page.getByRole('button', { name: 'Seis dígitos' }).click();
@@ -82,4 +84,13 @@ test('the thumb slides to the chosen mode', async ({ page }) => {
     expect(thumb.x).toBeGreaterThan(start);
     expect(Math.abs(thumb.x - chosen.x)).toBeLessThan(1);
   }).toPass();
+});
+
+test('the theme changes at once, with no colour left behind halfway', async ({ page }) => {
+  const running = await page.getByRole('button', { name: /tema/ }).evaluate((toggle: HTMLButtonElement) => {
+    toggle.click();
+    getComputedStyle(document.body).getPropertyValue('color');
+    return document.getAnimations().length;
+  });
+  expect(running).toBe(0);
 });

@@ -29,7 +29,13 @@ const listeners = new Set<() => void>();
 let chosen: Theme | null = null;
 
 const apply = (theme: Theme) => {
-  document.documentElement.dataset.theme = theme;
+  const root = document.documentElement;
+  // Transitions would leave some colours halfway between the themes while the rest has already changed.
+  root.dataset.switching = '';
+  root.dataset.theme = theme;
+  // Reading a style makes the browser apply the new colours while transitions are still off.
+  getComputedStyle(root).getPropertyValue('color');
+  delete root.dataset.switching;
   const bar = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (bar) bar.content = themeColors[theme];
   for (const listener of listeners) listener();

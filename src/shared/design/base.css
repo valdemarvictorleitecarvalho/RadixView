@@ -107,6 +107,13 @@ button:disabled {
   }
 }
 
+[data-switching] *,
+[data-switching] *::before,
+[data-switching] *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: no component may animate the change of theme */
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
