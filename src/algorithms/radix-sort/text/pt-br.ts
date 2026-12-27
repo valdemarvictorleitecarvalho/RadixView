@@ -60,9 +60,10 @@ export const ptBr: RadixMessages = {
     push: (n, place, digit) => `${n}: o dígito ${de(place)} é ${digit}, então vai para o balde ${digit}.`,
     pushShort: (n, place) => `${n} não chega ${a(place)}, então conta como 0 e vai para o balde 0.`,
     collect: (digit, n, index) => `Recolher do balde ${digit}: ${n} volta para a posição ${index}.`,
-    done: (passes, sorted) =>
-      passes === 0
-        ? `Pronto. Era tudo zero, não houve o que ordenar: ${sorted}.`
-        : `Pronto. Ordenado em ${passes} ${passes > 1 ? 'passadas' : 'passada'}: ${sorted}.`,
+    done: (passes, sorted) => {
+      if (passes === 0) return `Pronto. Era tudo zero, não houve o que ordenar: ${sorted}.`;
+      const unit = passes > 1 ? 'passadas' : 'passada';
+      return `Pronto. Ordenado em ${passes} ${unit}: ${sorted}.`;
+    },
   },
 };

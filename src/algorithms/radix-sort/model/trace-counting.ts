@@ -8,14 +8,14 @@ import { digitAt, passCount } from './digits';
 export function traceCounting(values: readonly number[]): Trace {
   const steps: Step[] = [];
   const places: Place[] = values.map((_, index) => ({ zone: 'array', index }));
-  let counts: number[] = Array(10).fill(0);
+  let counts: number[] = new Array(10).fill(0);
   const snap = (step: Omit<Step, 'places' | 'counts'>) =>
     steps.push({ ...step, places: [...places], counts: [...counts] });
   const passes = passCount(values);
   let order = values.map((_, id) => id);
 
   for (let pass = 0, exp = 1; pass < passes; pass++, exp *= 10) {
-    counts = Array(10).fill(0);
+    counts = new Array(10).fill(0);
     snap({ kind: 'pass', pass, exp, lines: ['pass', 'init'] });
     const digits = values.map((value) => digitAt(value, exp));
     for (const id of order) {

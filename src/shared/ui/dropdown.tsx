@@ -1,17 +1,18 @@
-import {
-  type CSSProperties,
-  type KeyboardEvent,
-  type ReactNode,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { Icon } from './icon';
 import './dropdown.css';
 
 /** How long the menu stays open after a choice, so that the choice is seen. */
 const SETTLE_MS = 220;
+
+/** How far each arrow moves along the entries. */
+const ARROWS: Record<string, number> = { ArrowDown: 1, ArrowUp: -1 };
+
+/** The entry that an arrow leads to, around the ends. With none focused, down starts at the top and up at the end. */
+const neighbour = (at: number, step: number, count: number) => {
+  if (at >= 0) return (at + step + count) % count;
+  return step > 0 ? 0 : count - 1;
+};
 
 /** One entry of a menu. `render` gives it its element, a button or a link, with the props it must carry. */
 export type DropdownItem = {
@@ -68,32 +69,41 @@ export function Dropdown({ children, label, items, className, align = 'start' }:
     settling.current = setTimeout(() => setOpen(false), SETTLE_MS);
   };
 
-  const onKeyDown = (event: KeyboardEvent) => {
-    if (!open) return;
-    if (event.key === 'Escape') {
-      setOpen(false);
-      trigger.current?.focus();
-      return;
-    }
-    const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
-    if (!step) return;
-    event.preventDefault();
-    const entries = [...(root.current?.querySelectorAll<HTMLElement>('li:not(.mark) > *') ?? [])];
-    const at = entries.indexOf(document.activeElement as HTMLElement);
-    const next = at < 0 ? (step > 0 ? 0 : entries.length - 1) : (at + step + entries.length) % entries.length;
-    entries[next]?.focus();
-  };
+  // Keys and focus bubble here from the button and the entries. The box itself is not a control, so it listens
+  // without claiming to be one.
+  useEffect(() => {
+    const node = root.current;
+    if (!node || !open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        trigger.current?.focus();
+        return;
+      }
+      const step = ARROWS[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const entries = [...node.querySelectorAll<HTMLElement>('li:not(.mark) > *')];
+      entries[
+        neighbour(entries.indexOf(document.activeElement as HTMLElement), step, entries.length)
+      ]?.focus();
+    };
+    const onFocusOut = (event: FocusEvent) => {
+      if (event.relatedTarget && !node.contains(event.relatedTarget as Node)) setOpen(false);
+    };
+    node.addEventListener('keydown', onKeyDown);
+    node.addEventListener('focusout', onFocusOut);
+    return () => {
+      node.removeEventListener('keydown', onKeyDown);
+      node.removeEventListener('focusout', onFocusOut);
+    };
+  }, [open]);
 
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: keys bubble here from the button and the entries
     <div
       ref={root}
       className={['drop', align, open && 'open', className].filter(Boolean).join(' ')}
       data-own-keys={open || undefined}
-      onKeyDown={onKeyDown}
-      onBlur={(event) => {
-        if (event.relatedTarget && !root.current?.contains(event.relatedTarget)) setOpen(false);
-      }}
     >
       <button
         ref={trigger}

@@ -19,6 +19,21 @@ describe('fileFor', () => {
   });
 });
 
+it.each(['x://../../../package.json', '../package.json', '*'])(
+  'never names a file outside the folder for %s',
+  (address) => {
+    expect(fileFor(address, () => true)).toEqual({ path: '/404.html', status: 404 });
+  },
+);
+
+it.each(['//evil.example/%2e%2e/es', '/\\evil.example/%2e%2e/es'])(
+  'never redirects to another site for %s',
+  (address) => {
+    const { path } = find(address);
+    expect(new URL(path, 'http://here.example').host).toBe('here.example');
+  },
+);
+
 it('sends a folder asked without its slash to the address with it, as the host does', () => {
   expect(find('/es?ref=cv')).toEqual({ path: '/es/?ref=cv', status: 308 });
 });

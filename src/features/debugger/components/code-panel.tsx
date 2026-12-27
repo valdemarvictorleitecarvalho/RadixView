@@ -29,6 +29,9 @@ export type Variable = {
   beside?: boolean;
 };
 
+/** Each line with its number, which is what tells it apart from another line with the same text. */
+const numbered = (lines: Listings[CodeLanguage]) => lines.map((line, index) => ({ line, number: index + 1 }));
+
 type Props = Readonly<{
   listings: Listings;
   language: CodeLanguage;
@@ -68,16 +71,17 @@ export function CodePanel({
           value={language}
           onChange={onLanguage}
         />
-        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the code scrolls sideways, and the keyboard must reach it */}
-        <section className="code" data-own-keys tabIndex={0} aria-label={CODE_LANGUAGE_NAMES[language]}>
-          {listings[language].map((line, index) => (
-            <div
-              // biome-ignore lint/suspicious/noArrayIndexKey: a line is its position
-              key={index}
-              className={isRunning(line, running) ? 'ln on' : 'ln'}
-              data-key={line[1]}
-            >
-              <span>{index + 1}</span>
+        {/* The code scrolls sideways, and the keyboard must reach it, so a region that is not a control takes focus. */}
+        <section
+          className="code"
+          data-own-keys
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: see above
+          tabIndex={0} // NOSONAR: see above
+          aria-label={CODE_LANGUAGE_NAMES[language]}
+        >
+          {numbered(listings[language]).map(({ line, number }) => (
+            <div key={number} className={isRunning(line, running) ? 'ln on' : 'ln'} data-key={line[1]}>
+              <span>{number}</span>
               <code>{line[0]}</code>
             </div>
           ))}

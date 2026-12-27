@@ -47,17 +47,20 @@ export const en: RadixMessages = {
   },
   say: {
     count: (n, place, digit) => `${n}: its ${place} digit is ${digit}, so counter ${digit} goes up by one.`,
-    sum: (digit, total) =>
-      `Add the previous one: up to digit ${digit} there ${total === 1 ? 'is 1 number' : `are ${total} numbers`}.`,
+    sum: (digit, total) => {
+      const held = total === 1 ? 'is 1 number' : `are ${total} numbers`;
+      return `Add the previous one: up to digit ${digit} there ${held}.`;
+    },
     place: (n, index) => `From the end: ${n} goes to position ${index} of the output.`,
     copy: () => 'Copy the output back to the array.',
     pass: (pass, place) => `Pass ${pass}: look only at the ${place} digit.`,
     push: (n, place, digit) => `${n}: its ${place} digit is ${digit}, so it goes to bucket ${digit}.`,
     pushShort: (n, place) => `${n} has no ${place} digit, so it counts as 0 and goes to bucket 0.`,
     collect: (digit, n, index) => `Collect from bucket ${digit}: ${n} goes back to position ${index}.`,
-    done: (passes, sorted) =>
-      passes === 0
-        ? `Done. All zeros, there was nothing to sort: ${sorted}.`
-        : `Done. Sorted in ${passes} ${passes > 1 ? 'passes' : 'pass'}: ${sorted}.`,
+    done: (passes, sorted) => {
+      if (passes === 0) return `Done. All zeros, there was nothing to sort: ${sorted}.`;
+      const unit = passes > 1 ? 'passes' : 'pass';
+      return `Done. Sorted in ${passes} ${unit}: ${sorted}.`;
+    },
   },
 };

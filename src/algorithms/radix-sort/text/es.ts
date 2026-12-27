@@ -60,9 +60,10 @@ export const es: RadixMessages = {
       `${n}: su cifra de ${the(place)} es ${digit}, así que va a la cubeta ${digit}.`,
     pushShort: (n, place) => `${n} no llega a ${the(place)}, así que cuenta como 0 y va a la cubeta 0.`,
     collect: (digit, n, index) => `Recoger de la cubeta ${digit}: ${n} vuelve a la posición ${index}.`,
-    done: (passes, sorted) =>
-      passes === 0
-        ? `Listo. Todo eran ceros, no había nada que ordenar: ${sorted}.`
-        : `Listo. Ordenado en ${passes} ${passes > 1 ? 'pasadas' : 'pasada'}: ${sorted}.`,
+    done: (passes, sorted) => {
+      if (passes === 0) return `Listo. Todo eran ceros, no había nada que ordenar: ${sorted}.`;
+      const unit = passes > 1 ? 'pasadas' : 'pasada';
+      return `Listo. Ordenado en ${passes} ${unit}: ${sorted}.`;
+    },
   },
 };

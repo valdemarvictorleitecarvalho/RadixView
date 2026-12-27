@@ -1,7 +1,7 @@
 import {
   type CSSProperties,
-  type FormEvent,
   type ReactNode,
+  type SyntheticEvent,
   useEffect,
   useMemo,
   useRef,
@@ -132,7 +132,7 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
     setValues([...next]);
   };
 
-  const submit = (event: FormEvent) => {
+  const submit = (event: SyntheticEvent) => {
     event.preventDefault();
     const parsed = parseValues(draft);
     if ('error' in parsed) setError(parsed.error);
@@ -229,10 +229,10 @@ export function Visualizer({ algorithm, text, playerText, examples, controls, le
       {challenging && (
         <div className="challenge">
           {/* Both sentences are announced: what became of the last guess and what is asked now. */}
-          <div role="status">
-            <p>{feedback?.trace === trace && feedback.at === at ? feedback.text : ''}</p>
-            <p className="question">{asked ? algorithm.challenge.question(asked, values) : ''}</p>
-          </div>
+          <output>
+            <span>{feedback?.trace === trace && feedback.at === at ? feedback.text : ''}</span>
+            <span className="question">{asked ? algorithm.challenge.question(asked, values) : ''}</span>
+          </output>
           <fieldset>
             <legend className="sr">{text.answers}</legend>
             {Array.from({ length: 10 }, (_, digit) => (

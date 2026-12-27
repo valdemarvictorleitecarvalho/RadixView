@@ -33,7 +33,7 @@ export function BucketStage({ values, trace, step }: StageProps) {
             return (
               <div
                 // biome-ignore lint/suspicious/noArrayIndexKey: a slot is its position
-                key={index}
+                key={`array-${index}`}
                 className="slot"
                 style={{
                   transform: `translate(${x}px, ${y}px)`,

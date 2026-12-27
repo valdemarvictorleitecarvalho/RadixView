@@ -24,8 +24,14 @@ const filmed = async (page: Page, act: () => Promise<void>) => {
     };
     shoot();
   });
+  const before = await page.evaluate(() => (window as unknown as { frames: Frame[] }).frames.length);
   await act();
-  await page.waitForTimeout(900);
+  // Settled: enough frames after the change, and the last half second of them at one height.
+  await page.waitForFunction((start) => {
+    const { frames } = window as unknown as { frames: Frame[] };
+    const last = frames.slice(-30);
+    return frames.length > start + 45 && last.every((frame) => frame.height === last[0]?.height);
+  }, before);
   return page.evaluate(() => (window as unknown as { frames: Frame[] }).frames);
 };
 

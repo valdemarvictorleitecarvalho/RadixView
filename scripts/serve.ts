@@ -1,6 +1,6 @@
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, posix, resolve, sep } from 'node:path';
 import { createGzip } from 'node:zlib';
 
 const FOLDER = 'build/client';
@@ -27,19 +27,23 @@ export function fileFor(
   address: string,
   exists: (path: string) => boolean,
 ): { path: string; status: number } {
+  const lost = { path: '/404.html', status: 404 };
+  const [raw = '', ...query] = address.split('?');
   let path: string;
   try {
-    path = normalize(decodeURIComponent(address.split('?')[0] ?? '/'));
+    path = posix.normalize(decodeURIComponent(raw));
   } catch {
-    return { path: '/404.html', status: 404 };
+    return lost;
   }
+  // Only a path from the root of the site can be normalised safely: anything else could still climb out of it.
+  if (!raw.startsWith('/') || !path.startsWith('/')) return lost;
   const file = path.endsWith('/') ? `${path}index.html` : path;
-  if (!path.startsWith('/..') && exists(file)) return { path: file, status: 200 };
-  if (!path.startsWith('/..') && exists(`${path}/index.html`)) {
-    const [before, ...query] = address.split('?');
-    return { path: [`${before}/`, ...query].join('?'), status: 308 };
+  if (exists(file)) return { path: file, status: 200 };
+  if (exists(`${path}/index.html`)) {
+    // Written from the normalised path, which starts with a single slash: the redirect cannot leave the site.
+    return { path: [`${encodeURI(path)}/`, ...query].join('?'), status: 308 };
   }
-  return { path: '/404.html', status: 404 };
+  return lost;
 }
 
 /** Headers as `vercel.json` writes them. A source is a path with `(.*)` for any rest. */
@@ -60,7 +64,16 @@ export const headersFor = (address: string, rules: readonly Rule[]): Record<stri
 export function serve(port: number) {
   if (!existsSync(join(FOLDER, '404.html')))
     throw new Error('There is no finished site. Run pnpm build first.');
-  const isFile = (path: string) => existsSync(join(FOLDER, path)) && statSync(join(FOLDER, path)).isFile();
+  const root = resolve(FOLDER);
+  /** The place of a path inside the finished site, or nothing when it would fall outside of it. */
+  const inside = (path: string) => {
+    const full = resolve(root, `.${path}`);
+    return full.startsWith(root + sep) ? full : undefined;
+  };
+  const isFile = (path: string) => {
+    const full = inside(path);
+    return full !== undefined && existsSync(full) && statSync(full).isFile();
+  };
   const { headers: rules }: { headers: Rule[] } = JSON.parse(readFileSync('vercel.json', 'utf8'));
   return createServer((request, response) => {
     const { path, status } = fileFor(request.url ?? '/', isFile);
@@ -75,7 +88,12 @@ export function serve(port: number) {
       ...headersFor((request.url ?? '/').split('?')[0] ?? '/', rules),
       ...(compress && { 'content-encoding': 'gzip' }),
     });
-    const file = createReadStream(join(FOLDER, path));
+    const full = inside(path);
+    if (!full) {
+      response.end();
+      return;
+    }
+    const file = createReadStream(full);
     if (compress) file.pipe(createGzip()).pipe(response);
     else file.pipe(response);
   }).listen(port, '127.0.0.1');

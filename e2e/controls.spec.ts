@@ -67,7 +67,7 @@ test('an open menu does not widen a small screen', async ({ page }) => {
   for (const button of [examples(page), page.getByRole('button', { name: /^Idioma/ })]) {
     await button.click();
     await expect(button).toHaveAttribute('aria-expanded', 'true');
-    await page.waitForTimeout(400);
+    await settled(page);
     const panel = await box(page, '.drop.open .drop-panel');
     expect(panel.x).toBeGreaterThanOrEqual(0);
     expect(panel.x + panel.width).toBeLessThanOrEqual(320);

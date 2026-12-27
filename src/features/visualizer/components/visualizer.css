@@ -121,18 +121,23 @@
   margin-top: 24px;
 }
 
-.challenge p {
+.challenge output,
+.challenge output span {
+  display: block;
+}
+
+.challenge output span {
   font-weight: 600;
   min-height: 1.5em;
 }
 
 @media (max-width: 759px) {
-  .challenge p {
+  .challenge output span {
     min-height: 3em;
   }
 }
 
-.challenge .question {
+.challenge output .question {
   font-weight: 700;
 }
 
@@ -192,6 +197,7 @@
 @media (min-width: 760px) {
   .peek {
     flex: 0 0 min(400px, 44%);
+    min-height: 182px;
   }
 
   .intro {
@@ -201,10 +207,6 @@
 
   .told {
     flex: 1 1 0;
-  }
-
-  .peek {
-    min-height: 182px;
   }
 }
 
