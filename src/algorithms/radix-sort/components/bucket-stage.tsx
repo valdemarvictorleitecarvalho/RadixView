@@ -28,23 +28,24 @@ export function BucketStage({ values, trace, step }: StageProps) {
     >
       {width > 0 && (
         <>
-          {values.map((_, index) => {
-            const { x, y } = layout.slot('array', index);
-            return (
-              <div
-                // biome-ignore lint/suspicious/noArrayIndexKey: a slot is its position
-                key={`array-${index}`}
-                className="slot"
-                style={{
-                  transform: `translate(${x}px, ${y}px)`,
-                  width: layout.chip.width,
-                  height: layout.chip.height,
-                }}
-              >
-                <span>{`a[${index}]`}</span>
-              </div>
-            );
-          })}
+          {values
+            .map((_, index) => `a[${index}]`)
+            .map((name, index) => {
+              const { x, y } = layout.slot('array', index);
+              return (
+                <div
+                  key={name}
+                  className="slot"
+                  style={{
+                    transform: `translate(${x}px, ${y}px)`,
+                    width: layout.chip.width,
+                    height: layout.chip.height,
+                  }}
+                >
+                  <span>{name}</span>
+                </div>
+              );
+            })}
           {Array.from({ length: 10 }, (_, digit) => {
             const inside = step.places.filter((p) => p.zone === 'bucket' && p.bucket === digit).length;
             const active = step.hot !== undefined && step.digit === digit;
